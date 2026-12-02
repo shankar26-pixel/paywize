@@ -143,15 +143,15 @@ function ProgressMenu({ step, progress, done }: { step: number; progress: number
   );
 }
 
-type Theme = "light" | "dark" | "system";
+export type Theme = "light" | "dark" | "system";
 
-function readTheme(): Theme {
+export function readTheme(): Theme {
   const t = document.documentElement.dataset.theme;
   return t === "light" || t === "dark" ? t : "system";
 }
 
 /** Applies the choice now and stores it in a cookie, which the layout reads on the next load. */
-function applyTheme(t: Theme) {
+export function applyTheme(t: Theme) {
   const root = document.documentElement;
   if (t === "system") {
     delete root.dataset.theme;

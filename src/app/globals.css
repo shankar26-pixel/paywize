@@ -181,6 +181,7 @@ body {
 .t-14m { font-size: 16px; line-height: 20px; font-weight: 500; }
 .t-14r { font-size: 16px; line-height: 22px; font-weight: 400; }
 .t-12s { font-size: 14px; line-height: 18px; font-weight: 600; }
+.t-12m { font-size: 14px; line-height: 18px; font-weight: 500; }
 .t-12r { font-size: 14px; line-height: 20px; font-weight: 400; }
 
 /* In a layer so utilities (e.g. outline-none on inputs inside a field box) can override it. */

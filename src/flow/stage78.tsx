@@ -300,7 +300,7 @@ export function ProbationComplete({ go }: Ctx) {
       title="You are live"
       subtitle="Probation is complete. Settlements are now active."
       detail="Settlements reach your bank on the next cycle"
-      action={{ label: "Open dashboard", onClick: () => go("8.E1") }}
+      action={{ label: "Open Payment Gateway", onClick: () => go("9.0") }}
     />
   );
 }

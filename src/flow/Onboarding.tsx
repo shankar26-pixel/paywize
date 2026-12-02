@@ -12,6 +12,7 @@ import * as S6 from "./stage6";
 import * as S78 from "./stage78";
 import * as V from "./verify";
 import * as A from "./auth";
+import { PaymentGateway } from "./payment-gateway";
 import { CircleCheck, LayoutList, X } from "@/components/ui/icons";
 import { cx } from "@/components/ui/ds";
 
@@ -224,6 +225,8 @@ export default function Onboarding() {
         <A.AuthShell>
           <Screen key={s.screen} {...ctx} />
         </A.AuthShell>
+      ) : s.screen === "9.0" ? (
+        <PaymentGateway {...ctx} />
       ) : (
         <>
         <Backdrop />

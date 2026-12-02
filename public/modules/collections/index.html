@@ -1,0 +1,1160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Collections · PG Merchant</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --bg:#f4f4f4; --surface:#fff; --ink:#25253c; --muted:#606078; --faint:#8b8ba3;
+  --line:#eaeaf3; --line2:#d9d9e8; --field:#b4bbcc;
+  --primary:#533cd2; --primary-soft:#efecff; --dark:#231f45;
+  --green:#12a150; --green-bg:#e6f6ec; --green-ink:#0b6b34;
+  --red:#d92d3a; --red-bg:#fdeaea; --red-ink:#b3201f;
+  --amber:#f2a100; --amber-bg:#fef3dc; --amber-ink:#8a5200;
+  --blue:#2f6bff; --blue-bg:#e8f0ff; --blue-ink:#1e4fc2;
+  --panel:#f4f5fa;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--ink);font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-size:14px;line-height:1.3;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+input,select{font:inherit;color:inherit}
+svg{display:block;flex:none}
+.shell{display:flex;gap:12px;padding:12px;min-height:100vh}
+.side{width:60px;flex:none;position:sticky;top:12px;height:calc(100vh - 24px);background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:12px 0;display:flex;flex-direction:column;gap:8px;align-items:center;overflow:hidden}
+.side .grp{display:flex;flex-direction:column;gap:8px;align-items:center}
+.logo{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#6b4ee6,#2a1a80);color:#fff;display:grid;place-items:center;font-weight:700;font-size:16px;margin:4px 0 14px}
+.nav{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:var(--muted)}
+.nav.on{background:var(--dark);color:#fff}
+.iconbtn.dotted{position:relative}.iconbtn.dotted:after{content:"";position:absolute;top:5px;right:6px;width:7px;height:7px;border-radius:50%;background:#533cd2;border:1.5px solid #fff}
+.cb{width:20px;height:20px;border-radius:6px;border:1.5px solid var(--line2);background:#fff;display:inline-grid;place-items:center;color:#fff;vertical-align:middle;padding:0}
+.cb.on{background:var(--primary);border-color:var(--primary)}
+td.cbc,th.cbc{width:44px;padding-right:0}
+.nav.ai{color:var(--primary)}
+.avatar{width:40px;height:40px;border-radius:50%;background:#fff3d6;border:1px solid #e9c46a;display:grid;place-items:center;font-weight:600;font-size:12px;color:#8a5200}
+.main{flex:1;min-width:0;display:flex;flex-direction:column;gap:12px}
+.top{background:var(--surface);border-radius:24px;height:56px;padding:0 12px 0 12px;display:flex;align-items:center;justify-content:space-between}
+.top h1{font-size:15px;font-weight:600}
+.top .sub{color:var(--faint);font-weight:500;margin-left:8px;font-size:14px}
+.top .sub:before{content:"•";margin-right:8px}
+.top .crumb{color:var(--faint);font-weight:500;margin-left:8px;font-size:12px}
+.top .r{display:flex;gap:8px;align-items:center}
+.iconbtn{width:36px;height:36px;border-radius:50%;border:1px solid var(--line2);display:grid;place-items:center;background:#fff}
+.me{width:40px;height:40px;border-radius:50%;background:var(--primary-soft);color:var(--primary);display:grid;place-items:center;font-weight:600;font-size:12px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.kpi{background:var(--surface);border-radius:20px;padding:16px;display:flex;gap:16px;align-items:center}
+.kpi .ic{width:48px;height:48px;border-radius:50%;background:#ececec;display:grid;place-items:center;color:var(--muted)}
+.kpi .ic.p{background:var(--primary-soft);color:var(--primary)}
+.kpi small{display:block;color:var(--muted);font-size:13px;font-weight:500;margin-bottom:4px}
+.kpi b{font-size:22px;font-weight:700;letter-spacing:-.2px}
+.bento{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.kc{background:var(--surface);border-radius:20px;display:flex;align-items:center;justify-content:space-between;padding:16px;min-width:0}
+.kc.big,.kc.ref{height:144px;padding:20px;align-items:stretch}
+.kc.big{flex-direction:column;justify-content:space-between;color:#fff;background:linear-gradient(35deg,#0b5d32 0%,#11904d 55%,#17c369 115%)}
+.kh{display:flex;align-items:center;gap:14px;height:44px}
+.kl{font-size:12px;font-weight:600;line-height:16px;letter-spacing:.72px;text-transform:uppercase;color:var(--muted)}
+.big .kl{color:#fff}
+.kic{width:44px;height:44px;border-radius:50%;background:#ececec;display:grid;place-items:center;color:var(--muted);flex:none}
+.big .kic{background:#e6f6ed;color:#0a5c32}
+.kic.r{background:#fdecec;color:#d92d20}.kic.p{background:var(--primary-soft);color:var(--primary)}
+.kf{display:flex;justify-content:space-between;align-items:center;height:50px}
+.kv{font-size:28px;font-weight:700;line-height:34px;display:flex;align-items:center;gap:6px;white-space:nowrap}
+.kv small{font-size:12px;font-weight:400;line-height:14px;color:var(--muted)}
+.big .kv small{color:#e5e5e5}
+.big .trend{margin-left:auto;display:flex;align-items:center;gap:6px;font-size:14px;font-weight:500;line-height:16px;height:16px}.spark{flex:none;overflow:visible}
+.kc.ref .rl{display:flex;flex-direction:column;justify-content:space-between;flex:1;min-width:0}
+.rsn{width:248px;flex:none;background:var(--bg,#f4f4f4);border-radius:12px;padding:12px;display:flex;flex-direction:column;justify-content:space-between;margin-left:20px}
+.rsn .it{display:flex;flex-direction:column;gap:12px}
+.rsn .rw{display:flex;align-items:center;justify-content:space-between;font-size:12px;font-weight:600;color:var(--ink);line-height:16px}
+.rsn .rw span:first-child{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--muted)}
+.rsn .rw i{width:8px;height:8px;border-radius:50%;display:block}
+.rsn .rw em{font-style:normal;color:var(--muted)}
+.rsn .trk{height:4px;border-radius:2px;background:#fff;overflow:hidden}.rsn .trk i{display:block;height:4px;border-radius:2px}
+.kc.row2{height:86px}
+.kc .lh{display:flex;align-items:center;gap:14px}
+.kc .tx{display:flex;flex-direction:column;gap:4px}
+.kc .kside{font-size:14px;font-weight:600;line-height:16px;text-align:right;color:#8b8ba3;width:112px}.kc .kside.ok{color:#12a150;width:auto;white-space:nowrap}
+.kc .kside span{display:block}.kc .kside span+span{margin-top:4px}
+.donut{width:44px;height:44px;position:relative;flex:none;color:#12a150}
+.top .sub.u{text-decoration:underline}
+.card{background:var(--surface);border-radius:24px;padding:16px}
+.tools{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;position:relative}
+.tools h2{font-size:13px;font-weight:700;padding-left:4px}
+.tools .r{display:flex;gap:8px;position:relative}
+.search{display:flex;align-items:center;gap:8px;border:.5px solid var(--field);border-radius:24px;padding:10px 12px;width:213px;background:#fff;color:var(--faint)}
+.search input{border:0;outline:0;width:100%;font-size:12px;color:var(--ink);background:none}
+.pill{display:flex;gap:6px;align-items:center;border:.5px solid var(--field);border-radius:20px;padding:10px 12px;background:#fff;font-size:12px;font-weight:600}
+.pill.on{border-color:var(--primary);color:var(--primary)}
+table{width:100%;border-collapse:separate;border-spacing:0}
+thead th{background:#ececec;font-size:10px;font-weight:500;letter-spacing:.4px;color:var(--muted);text-align:left;padding:0 12px;height:30px;text-transform:uppercase}
+thead th:first-child{border-radius:12px 0 0 12px}thead th:last-child{border-radius:0 12px 12px 0}
+tbody td{padding:0 12px;height:44px;font-size:12px;border-bottom:1px solid var(--line);white-space:nowrap}
+tbody tr.row{cursor:pointer}
+tbody tr.row:hover td{background:#fafaff}
+td .t{color:var(--faint);font-size:10px;margin-left:4px}
+td a{color:var(--primary);font-weight:700}
+td.amt{font-weight:700}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:8px}
+.d-refunded{background:#2f6bff}.d-refinit{background:#4b3bd0}.d-pending{background:#f2a100}.d-failed{background:#e5484d}.d-success{background:#2eb15a}.d-cancel{background:#9a9ab0}
+.pager{display:flex;justify-content:flex-end;gap:8px;margin-top:12px;align-items:center}
+.pg{min-width:30px;height:30px;border-radius:15px;border:1px solid var(--line2);display:grid;place-items:center;font-size:11px;font-weight:500;background:#fff;padding:0 8px}
+.pg.wide{background:#ececec;border-color:transparent;min-width:40px}
+.pg.on{background:var(--dark);color:#fff;border-color:var(--dark)}
+.menu{position:absolute;z-index:30;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 28px rgba(37,37,60,.14);padding:6px;min-width:176px}
+.menu button{display:block;width:100%;text-align:left;padding:10px 12px;border-radius:8px;font-size:12px;font-weight:500}
+.menu button:hover{background:var(--primary-soft)}
+.menu button[disabled]{color:var(--faint);cursor:not-allowed;background:none}
+.fpanel{position:absolute;right:0;top:44px;width:266px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 8px 28px rgba(37,37,60,.14);z-index:30;display:flex;flex-direction:column;gap:12px}
+.fpanel .fl{display:flex;flex-direction:column;gap:4px;position:relative}
+.fpanel label{display:flex;gap:2px;font-size:12px;font-weight:600;line-height:14px;color:var(--muted)}
+.fpanel label i{font-style:normal;color:#e5484d}
+.fpanel .fbox{width:100%;height:40px;border:1px solid var(--line2);border-radius:12px;padding:10px 12px;display:flex;align-items:center;gap:8px;background:#fff;font-size:12px;font-weight:500;color:#b0b0c3;text-align:left}
+.fpanel .fbox span{flex:1}
+.fpanel .fbox.has{color:var(--ink)}
+.fpanel .fbox svg{color:var(--muted)}
+.fpanel .ff{display:flex;gap:8px;justify-content:flex-end}
+.fpanel .ff .btn{flex:1;height:32px;padding:0 24px;font-size:12px;border-radius:16px}
+.fpanel .ff .btn.reset{border-color:var(--line);color:#b0b0c3}.fpanel .ff .btn.reset.on{color:var(--ink)}
+.fpanel .ff .btn.apply[disabled]{background:#eee;border-color:#eee;color:#b0b0c3;opacity:1}
+.filter{right:0;top:44px;width:266px;padding:16px;z-index:30;position:absolute}
+.filter label{display:block;font-size:11px;color:var(--muted);margin:0 0 6px;font-weight:500}
+.filter .f{margin-bottom:12px;position:relative}
+.field{width:100%;border:1px solid var(--line2);border-radius:10px;padding:10px 12px;background:#fff;font-size:12px;display:flex;justify-content:space-between;align-items:center;text-align:left;outline:0}
+.filter .acts{display:flex;gap:8px}
+.btn{height:40px;border-radius:24px;padding:0 24px;font-size:14px;font-weight:600;display:inline-flex;gap:8px;align-items:center;justify-content:center;border:1px solid var(--line2);background:#fff;white-space:nowrap}
+.btn.sm{height:32px;padding:0 16px;font-size:12px}
+.btn.primary{background:var(--primary);border-color:var(--primary);color:#fff}
+.btn.dark{background:var(--dark);border-color:var(--dark);color:#fff}
+.btn.danger{background:#ea4a4f;border-color:#ea4a4f;color:#fff}
+.btn.outline-red{border-color:#e5484d;color:#c8262c}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.back{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);font-weight:500;width:max-content}
+.back .iconbtn{width:32px;height:32px}
+.head{background:#fff;border-radius:24px;padding:16px}
+.hrow{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.hpanel,.inner{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.hpanel{background:var(--panel);border-radius:16px;padding:14px 16px;margin-top:16px}
+.hstrip{display:grid;grid-template-columns:repeat(7,1fr);gap:12px;border-top:1px solid var(--line);margin-top:10px;padding-top:8px}
+.inner{background:#fff;border-radius:12px;padding:14px 16px;margin:0 0 16px}
+.hpanel small,.hstrip small,.inner small{display:block;color:var(--muted);font-size:11px;margin-bottom:4px;font-weight:500}
+.hpanel b,.hstrip b,.inner b{font-size:11px;font-weight:600;display:flex;gap:6px;align-items:center}
+.head .amt{font-size:32px;font-weight:700;letter-spacing:-.5px;display:flex;align-items:center;gap:12px}
+.head .meta{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:13px;margin-top:6px;font-weight:500}
+.head .acts{display:flex;gap:12px}
+.badge{display:inline-block;font-size:11px;font-weight:600;padding:4px 10px;border-radius:12px;border:1px solid}
+.b-success{background:var(--green-bg);color:var(--green-ink);border-color:#9fd8b4}
+.b-failed{background:var(--red-bg);color:var(--red-ink);border-color:#f0a8a8}
+.b-pending{background:var(--amber-bg);color:var(--amber-ink);border-color:#f0cf86}
+.b-refinit{background:var(--primary-soft);color:#2f1a99;border-color:#c2b8f3}
+.b-cancelled{background:#ececf2;color:var(--muted);border-color:#d9d9e8}
+.b-refunded{background:var(--blue-bg);color:var(--blue-ink);border-color:#aec6f7}
+.banner{display:flex;gap:12px;align-items:center;border-radius:12px;padding:12px 16px}
+.banner .tx{flex:1}
+.banner b{display:block;font-size:13px;font-weight:700;margin-bottom:2px}
+.banner span{font-size:11px;font-weight:500}
+.ban-failed{background:#fce8e8;color:var(--red-ink)}
+.ban-pending{background:var(--amber-bg);color:var(--amber-ink)}
+.ban-info{background:#e5ecff;color:var(--blue-ink)}
+.ban-success{background:#e0f5e8;color:var(--green-ink)}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:16px;align-items:start}
+.col{display:flex;flex-direction:column;gap:16px;min-width:0}
+.sec{background:#fff;border-radius:24px;padding:16px 20px 20px}
+.sec h3{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;margin-bottom:16px;color:var(--ink)}
+.sec h3 svg{color:var(--primary)}
+.sec h3 .badge{margin-left:auto}
+.panel{background:var(--panel);border-radius:16px;padding:0 16px}
+.line{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px solid var(--line2)}
+.line:last-child{border-bottom:0}
+.line:has(+.inner){border-bottom:0;padding-bottom:16px}
+.inner+.line{border-top:1px solid var(--line2)}
+.line b{font-weight:500;font-size:13px;display:flex;gap:6px;align-items:center}
+.line small{display:block;color:var(--muted);font-size:11px;margin-top:3px}
+.line .v{font-weight:700;font-size:13px}.line .v.n{font-weight:500}.line .v.faint{color:var(--faint)}
+.net{margin-top:16px;border-radius:16px;padding:16px;display:flex;justify-content:space-between;align-items:center}
+.net b{font-size:13px;font-weight:600;display:block}.net small{font-size:11px;color:var(--muted);display:block;margin-top:4px}.net .v{font-size:22px;font-weight:700}
+.net.green{background:#dff3e6}.net.green .v{color:#0f9d4a}
+.net.neutral{background:var(--panel)}.net.neutral .v{color:var(--muted)}
+.net.amber{background:var(--amber-bg)}.net.amber .v{color:var(--amber-ink)}
+.net.red{background:#fce8e8}.net.red .v{color:var(--red-ink)}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 12px;background:var(--panel);border-radius:16px;padding:16px}
+.grid4 small{display:block;color:var(--muted);font-size:11px;margin-bottom:4px;font-weight:500}
+.grid4 b{font-size:11px;font-weight:600;display:flex;gap:6px;align-items:center}
+.cust{background:var(--panel);border-radius:16px;padding:4px 16px}
+.cust .rw{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--line2)}.cust .rw:last-child{border:0}
+.cust small{display:block;color:var(--muted);font-size:11px;margin-bottom:4px;font-weight:500}.cust b{font-size:11px;font-weight:600}
+.tl{background:var(--panel);border-radius:16px;padding:12px 16px}
+.ti{display:flex;gap:12px;position:relative;padding-bottom:12px}
+.ti:last-child{padding-bottom:0}
+.ti .bul{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;flex:none;position:relative;z-index:1;margin-top:2px}
+.ti:not(:last-child):before{content:"";position:absolute;left:11px;top:28px;bottom:-2px;width:2px;background:#dcdcea}
+.ti .bul.done{background:#0f7a3d;color:#fff}.ti .bul.fail{background:#b42318;color:#fff}.ti .bul.wait{background:var(--primary);color:#fff}.ti .bul.idle{background:#e8e8ee}
+.ti.done:not(:last-child):before{background:#0f7a3d}
+.ti b{font-size:13px;font-weight:600;display:block}.ti.fail b{color:var(--red-ink)}.ti small.ip{color:var(--ink);font-weight:600}
+.ti small{font-size:11px;color:var(--muted);display:block;margin-top:3px}.ti.idle b{color:var(--muted)}
+.rtable thead th{font-size:10px}.rtable td{font-size:11px;font-weight:500;border:0;height:40px}.rtable td b{font-weight:700}
+.copy{color:var(--primary)}
+.overlay{position:fixed;inset:0;background:rgba(37,37,60,.5);display:grid;place-items:center;z-index:100;padding:16px;overflow:auto}
+.modal{background:#fff;border-radius:24px;padding:24px;width:440px;max-width:100%;position:relative}
+.modal.wide{width:520px}
+.modal h4{font-size:18px;font-weight:600;line-height:22px}
+.modal .sub{font-size:14px;line-height:16px;color:var(--muted);margin-top:4px;font-weight:400;display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.modal .sub .dt{width:3px;height:3px;border-radius:50%;background:var(--muted);flex:none}
+.modal p.sub{display:block;font-size:12px;line-height:16px}
+.modal .x{position:absolute;right:20px;top:24px;width:24px;height:24px;display:grid;place-items:center;color:var(--ink)}
+.modal .lbl{font-size:12px;line-height:14px;color:var(--ink);font-weight:600;margin:16px 0 6px;display:block}
+.modal .lbl i{color:#e5484d;font-style:normal}
+.input{width:100%;border:1px solid var(--line2);border-radius:12px;padding:10px 12px;font-size:14px;line-height:16px;background:#fff;outline:0;display:flex;justify-content:space-between;align-items:center}
+.input:focus-within{border-color:var(--primary)}
+.input input{border:0;outline:0;flex:1;background:none;font-size:14px;min-width:0}
+.input.filled{background:#fff;border-color:var(--line2)}
+.tag{font-size:12px;line-height:14px;font-weight:600;color:var(--muted);border:1px solid var(--line2);border-radius:100px;padding:2px 8px;background:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line2);border-radius:20px;padding:7px 12px;font-size:12px;line-height:14px;font-weight:600;background:#fff;display:inline-flex;gap:6px;align-items:center}
+.chip.on{border-color:var(--primary);background:var(--primary-soft);color:var(--primary)}
+.sumbox{background:#f4f5fa;border-radius:16px;padding:12px 14px;margin-top:16px;display:flex;flex-direction:column;gap:8px}
+.sumbox div{display:flex;justify-content:space-between;font-size:12px;line-height:14px;color:var(--muted);font-weight:400}.sumbox b{color:var(--ink);font-weight:600}.sumbox .red{color:#d92d3a}.sumbox .bl{color:#1e4fc2}
+.note{font-size:12px;line-height:14px;color:var(--muted);margin-top:12px}
+.callout{margin-top:16px;background:#e5ecff;color:#1e4fc2;border-radius:16px;padding:14px 16px;display:flex;gap:12px;align-items:flex-start}
+.callout b{font-size:14px;line-height:16px;font-weight:600;display:block;margin-bottom:4px}.callout span{font-size:12px;line-height:16px;display:block}.callout .tx{flex:1}
+.foot{display:flex;gap:12px;justify-content:flex-end;margin-top:20px}
+.foot .btn{flex:1}
+.foot.end .btn{flex:none;min-width:128px}
+.msgbox{border:1px solid var(--line2);border-radius:12px;padding:12px 12px 26px;font-size:14px;line-height:16px;color:var(--ink);width:100%;resize:none;height:116px;outline:0;font-family:inherit;display:block}
+.mbx{position:relative}.mbx small{position:absolute;right:12px;bottom:10px;font-size:10px;color:var(--faint)}
+.center{text-align:center}
+.hero{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;margin:12px auto 12px}
+.hero.g{background:var(--primary-soft);color:var(--primary)}.hero.a{background:#fdf0d2;color:#c27a00}
+.center .sub{margin:8px auto 0;max-width:340px;font-size:11px;line-height:1.5}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--dark);color:#fff;padding:12px 20px;border-radius:24px;font-size:13px;font-weight:500;z-index:200;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.empty{text-align:center;color:var(--faint);padding:40px 0;font-size:13px}
+.head .meta{flex-wrap:wrap}.head .acts{flex-wrap:wrap}
+/* settlements */
+.tile{width:40px;height:40px;border-radius:12px;background:var(--primary-soft);color:var(--primary);display:grid;place-items:center;flex:none}
+.tile.g{background:#ececec;color:var(--muted)}
+.sgrid{display:grid;grid-template-columns:minmax(0,1fr) 397px;gap:16px;align-items:start}
+.nx{background:#fff;border-radius:24px;padding:24px}
+.nxh{display:flex;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.nxh h3{font-size:15px;font-weight:600}
+.nxh .pill{margin-left:auto;font-weight:500;padding:12px 16px;border-radius:24px}
+.nxh .pill b{font-weight:700}
+.nx .lbl{font-size:12px;color:var(--muted);font-weight:500}
+.nx .big{font-size:32px;font-weight:700;letter-spacing:-.5px;margin:6px 0 4px}
+.nx .sm{font-size:12px;color:var(--muted);font-weight:500}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;background:var(--panel);border-radius:16px;padding:12px 16px;margin-top:20px}
+.st i{display:block;height:3px;border-radius:2px;background:#dcdce6;margin-bottom:10px}
+.st.on i{background:var(--primary)}
+.st b{font-size:11px;font-weight:600;display:block}
+.st small{font-size:10px;color:var(--faint);display:block;margin-top:4px}
+.sums{display:flex;gap:16px;flex-wrap:wrap;border-top:1px solid var(--line2);margin-top:20px;padding-top:16px;font-size:12px;color:var(--muted)}
+.sums b{color:var(--ink);font-weight:600;margin-left:4px}
+.acard{background:linear-gradient(160deg,#5a3fd8 0%,#3b24ad 100%);border-radius:24px;padding:20px;color:#fff}
+.acard .ah{display:flex;align-items:center;gap:12px}
+.acard .ah small{display:block;font-size:11px;opacity:.8;font-weight:500}
+.acard .ah b{font-size:17px;font-weight:700;display:flex;align-items:center;gap:6px}
+.acard .tile{background:#fff;color:var(--primary);width:48px;height:48px;border-radius:14px}
+.wbtn{margin-left:auto;background:#fff;color:var(--primary);border-radius:20px;padding:9px 14px;font-size:12px;font-weight:600;display:inline-flex;gap:6px;align-items:center}
+.acard .ab{background:rgba(255,255,255,.1);border-radius:16px;padding:4px 14px;margin-top:16px}
+.acard .ar{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.18);font-size:12px;min-height:46px}
+.acard .ar:last-child{border:0}
+.acard .ar>span:first-child{opacity:.75}
+.acard .ar .v{display:flex;align-items:center;gap:8px;font-weight:600}
+.acard .ib{width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.18);display:grid;place-items:center;color:#fff}
+.acard .more{margin-top:12px;width:100%;display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.14);border-radius:16px;padding:12px 14px;font-size:12px;font-weight:600;color:#fff}
+.acard .more svg:last-child{margin-left:auto}
+.bk{display:inline-grid;place-items:center;background:#e0282e;border-radius:3px;flex:none;vertical-align:-2px}
+.bk i{width:62%;height:62%;background:linear-gradient(#e0282e,#e0282e) center/100% 26% no-repeat,linear-gradient(#e0282e,#e0282e) center/26% 100% no-repeat,#fff}
+.bks{display:inline-flex}
+.bks i{width:20px;height:20px;border-radius:50%;border:2px solid #4a31c4;margin-right:-6px;display:block}
+.bks i:nth-child(1){background:#e0282e}.bks i:nth-child(2){background:#8f1d3f}.bks i:nth-child(3){background:#0a8be0}
+.stl .net.lav{background:#ebe8fb}.stl .net.lav .v{color:var(--primary)}
+.sbar{display:flex;gap:2px;height:8px;border-radius:4px;overflow:hidden;margin-bottom:12px}
+.sbar i{display:block}
+.slg{display:flex;gap:20px;font-size:11px;color:var(--muted);margin-bottom:16px;font-weight:500;flex-wrap:wrap}
+.slg i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
+.stl .tl .ti.done:before{background:#0f7a3d}
+.stl .ti .bul.wait{background:var(--primary);color:#fff}
+.stl .ti .bul.hold{background:#fdf0d2;color:#c27a00}
+.stl .ti .bul.done{background:none}
+.stl .ti .bul.fail{background:none}
+.stl .ti.idle b{color:var(--muted)}
+.fine{font-size:11px;color:var(--muted);font-weight:500;margin-left:auto}
+.docs{display:flex;flex-direction:column;gap:12px}
+.doc{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:16px;padding:12px 16px}
+.doc .di{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex:none}
+.doc .di.r{background:#fdeaea;color:#d92d3a}.doc .di.b{background:#e8f0ff;color:#2f6bff}.doc .di.g{background:#e6f6ec;color:#12a150}
+.doc b{font-size:13px;font-weight:600;display:block}.doc small{font-size:11px;color:var(--muted);display:block;margin-top:3px}
+.doc .tx{flex:1}
+.fix{display:flex;flex-direction:column;gap:14px}
+.fix div.s{display:flex;gap:12px;align-items:flex-start}
+.fix .n{width:24px;height:24px;border-radius:50%;background:var(--primary-soft);color:var(--primary);font-size:11px;font-weight:700;display:grid;place-items:center;flex:none}
+.fix b{font-size:13px;font-weight:600;display:block}.fix small{font-size:11px;color:var(--muted);display:block;margin-top:3px}
+.ptag{margin-left:6px;border:1px solid var(--primary);background:var(--primary-soft);color:#2f1a99;border-radius:12px;font-size:11px;font-weight:600;padding:2px 10px}
+.modal.xl{width:1000px;padding:16px 16px 20px}
+.modal.xl h4{padding:8px 8px 0}.modal.xl .sub{padding:0 8px}
+.modal.xl .x{top:24px;right:28px}
+.modal.xl table{margin-top:16px}
+.modal.xl td{height:44px}
+.addbtn{display:flex;margin:16px auto 4px;background:var(--primary-soft);color:var(--primary);border-radius:24px;padding:0 24px;height:40px;align-items:center;gap:8px;font-size:14px;font-weight:600}
+.addbox{background:#ececec;border-radius:20px;padding:16px;margin-top:16px;display:grid;grid-template-columns:1fr 1fr;gap:12px 12px}
+.addbox h5{grid-column:1/-1;font-size:13px;font-weight:600}
+.addbox label{display:block;font-size:11px;font-weight:500;margin-bottom:6px}
+.addbox label em{color:#d92d3a;font-style:normal}
+.addbox .inp{width:100%;height:44px;border:1px solid var(--line2);border-radius:22px;padding:0 14px;font-size:12px;background:#fff;outline:0;display:flex;align-items:center;justify-content:space-between}
+.addbox .inp:focus-within{border-color:var(--primary)}
+.addbox .inp input{border:0;outline:0;background:none;font-size:12px;width:100%}
+.addbox .inp.err{border-color:#e5484d}
+.addbox .em{font-size:10px;color:#d92d3a;margin-top:6px;display:flex;gap:4px;align-items:center}
+.addbox .ok{font-size:11px;color:#0b6b34;font-weight:600;margin-top:8px;display:flex;gap:6px;align-items:center}
+.addbox .acts{grid-column:1/-1;display:flex;justify-content:flex-end;gap:12px}
+.btn.dark[disabled]{background:#8e8ea8;border-color:#8e8ea8;opacity:1}
+.swap{display:flex;align-items:center;gap:12px;margin-top:20px}
+.swap>div{flex:1;border-radius:12px;padding:12px 14px;background:var(--panel);border:1px solid transparent}
+.swap>div.n{background:var(--primary-soft);border-color:#c2b8f3}
+.swap b{font-size:13px;font-weight:600;display:block}.swap small{font-size:11px;color:var(--muted);display:block;margin-top:3px}
+.hero.p{background:var(--primary-soft);color:var(--primary)}
+.sban{display:flex;gap:12px;align-items:center;border-radius:16px;padding:12px 16px;background:#e0f5e8;border:1px solid #bfe6cd}
+.sban .ic{width:40px;height:40px;border-radius:12px;background:#c9ecd7;color:#12a150;display:grid;place-items:center;flex:none}
+.sban .tx{flex:1}.sban b{font-size:13px;font-weight:700}.sban span.s{font-size:11px;color:var(--muted);font-weight:500;display:block;margin-top:3px}
+.sban .rt{text-align:right;font-size:11px;color:var(--muted);font-weight:500}
+.sban .rt a{color:var(--primary);font-weight:600;display:inline-flex;align-items:center;gap:2px;margin-top:4px;cursor:pointer}
+.mono-link{color:var(--primary);font-weight:700;cursor:pointer}
+@media (max-width:1000px){.sgrid{grid-template-columns:1fr}.steps{grid-template-columns:repeat(2,1fr)}.modal.xl{overflow-x:auto}}
+@media (max-width:1000px){.cols{grid-template-columns:1fr}.bento{grid-template-columns:1fr}.grid4,.hpanel,.inner{grid-template-columns:repeat(2,1fr)}.hstrip{grid-template-columns:repeat(3,1fr)}.card{overflow-x:auto}}
+@media (max-width:640px){.side{display:none}.hrow{flex-direction:column;align-items:flex-start}}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script crossorigin src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script crossorigin src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.24.7/babel.min.js"></script>
+<script type="text/babel">
+const { useState, useEffect, useMemo, useRef } = React;
+
+/* ---------- icons ---------- */
+const P = {
+  home:["m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z","M9 22V12h6v10"],
+  download:["M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4","m7 10 5 5 5-5","M12 15V3"],
+  send:["m22 2-7 20-4-9-9-4Z","M22 2 11 13"],
+  landmark:["M3 22h18","M6 18v-7","M10 18v-7","M14 18v-7","M18 18v-7","M12 2 3 7v3h18V7z"],
+  chart:["M3 3v16a2 2 0 0 0 2 2h16","M18 17V9","M13 17V5","M8 17v-3"],
+  file:["M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z","M14 2v4a2 2 0 0 0 2 2h4","M10 9H8","M16 13H8","M16 17H8"],
+  alert:["m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3","M12 9v4","M12 17h.01"],
+  sparkles:["M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"],
+  sun:["M12 2v2","M12 20v2","m4.93 4.93 1.41 1.41","m17.66 17.66 1.41 1.41","M2 12h2","M20 12h2","m6.34 17.66-1.41 1.41","m19.07 4.93-1.41 1.41","circle:12,12,4"],
+  bell:["M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9","M10.3 21a1.94 1.94 0 0 0 3.4 0"],
+  rupee:["M6 3h12","M6 8h12","m6 13 8.5 8","M6 13h3","M9 13c6.667 0 6.667-10 0-10"],
+  check:["M20 6 9 17l-5-5"],arrU:["M12 19V5","m5 12 7-7 7 7"],arrD:["M12 5v14","m19 12-7 7-7-7"],arrL:["M19 12H5","m12 19-7-7 7-7"],
+  circleCheck:["circle:12,12,10","m9 12 2 2 4-4"],
+  circleX:["circle:12,12,10","m15 9-6 6","m9 9 6 6"],
+  undo:["M9 14 4 9l5-5","M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11"],
+  search:["circle:11,11,8","m21 21-4.3-4.3"],
+  filter:["M10 20a1 1 0 0 0 .553.895l2 1A1 1 0 0 0 14 21v-7a2 2 0 0 1 .517-1.341L21.74 4.67A1 1 0 0 0 21 3H3a1 1 0 0 0-.742 1.67l7.225 7.989A2 2 0 0 1 10 14z"],
+  more:["circle:12,5,1","circle:12,12,1","circle:12,19,1"],
+  back:["m12 19-7-7 7-7","M19 12H5"],
+  copy:["rect:8,8,14,14,2","M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"],
+  share:["circle:18,5,3","circle:6,12,3","circle:18,19,3","M8.59 13.51l6.83 3.98","M15.41 6.51l-6.82 3.98"],
+  info:["circle:12,12,10","M12 16v-4","M12 8h.01"],
+  x:["M18 6 6 18","m6 6 12 12"],
+  clock:["circle:12,12,10","M12 6v6l4 2"],
+  user:["M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2","circle:12,7,4"],
+  receipt:["M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z","M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8","M12 17.5v-11"],
+  cl:["m15 18-6-6 6-6"],cr:["m9 18 6-6-6-6"],ccl:["m11 17-5-5 5-5","m18 17-5-5 5-5"],ccr:["m6 17 5-5-5-5","m13 17 5-5-5-5"],
+  cd:["m6 9 6 6 6-6"],
+  cal:["M8 2v4","M16 2v4","rect:3,4,18,18,2","M3 10h18"],
+  percent:["m19 5-14 14","circle:6.5,6.5,2.5","circle:17.5,17.5,2.5"],
+  hourglass:["M5 22h14","M5 2h14","M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22","M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2"],
+  eye:["M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0","circle:12,12,3"],
+  eyeoff:["M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49","M14.084 14.158a3 3 0 0 1-4.242-4.242","M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143","m2 2 20 20"],
+  settings:["circle:12,12,3","M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"],
+  upload:["M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4","m17 8-5-5-5 5","M12 3v12"],
+  msg:["M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"],
+  lifebuoy:["circle:12,12,10","circle:12,12,4","m4.93 4.93 4.24 4.24","m14.83 9.17 4.24-4.24","m14.83 14.83 4.24 4.24","m9.17 14.83-4.24 4.24"],
+  pause:["rect:14,4,4,16,1","rect:6,4,4,16,1"],
+  swap:["m16 3 4 4-4 4","M20 7H4","m8 21-4-4 4-4","M4 17h16"],
+  plus:["M5 12h14","M12 5v14"],
+  calclock:["M8 2v4","M16 2v4","M21 7.5V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3.5","M3 10h5","circle:17.5,17.5,4.5","M17.5 15.5v2l1 1"],
+  star:["M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"],
+  handcoins:["M11 15h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 17","m7 21 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.75-2.91l-4.2 3.9","m2 16 6 6","circle:16,9,2.9","circle:6,5,3"],
+  userCircle:["circle:12,12,10","circle:12,10,3","M7 20.662V19a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v1.662"],
+  handshake:["m11 17 2 2a1 1 0 1 0 3-3","m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4","m21 3 1 11h-2","M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3","M3 4h8"],
+  arrowUR:["M7 7h10v10","M7 17 17 7"],
+  shieldAlert:["M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z","M12 8v4","M12 16h.01"],
+  shieldCheck:["M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z","m9 12 2 2 4-4"],
+  userCheck:["m16 11 2 2 4-4","M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2","circle:9,7,4"],
+  fileChart:["M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z","M14 2v4a2 2 0 0 0 2 2h4","M8 18v-1","M12 18v-6","M16 18v-3"],
+  refresh:["M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8","M21 3v5h-5","M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16","M8 16H3v5"],
+  circleAlert:["circle:12,12,10","M12 8v4","M12 16h.01"],
+};
+function Icon({n,s=20,sw=1.8,c,f}){
+  return <svg width={s} height={s} viewBox="0 0 24 24" fill={f||"none"} stroke={c||"currentColor"} strokeWidth={sw} strokeLinecap="round" strokeLinejoin="round">
+    {P[n].map((d,i)=>{
+      if(d.startsWith("circle:")){const[x,y,r]=d.slice(7).split(",");return <circle key={i} cx={x} cy={y} r={r}/>}
+      if(d.startsWith("rect:")){const[x,y,w,h,rx]=d.slice(5).split(",");return <rect key={i} x={x} y={y} width={w} height={h} rx={rx}/>}
+      return <path key={i} d={d}/>})}
+  </svg>;
+}
+
+/* ---------- data ---------- */
+const inr = n => "₹" + Number(n).toLocaleString("en-IN",{minimumFractionDigits:2,maximumFractionDigits:2});
+const STATUS = {
+  refunded:{label:"Refunded",dot:"d-refunded",badge:"b-refunded"},
+  refinit:{label:"Refund initiated",dot:"d-refinit",badge:"b-refinit"},
+  pending:{label:"Pending",dot:"d-pending",badge:"b-pending"},
+  failed:{label:"Failed",dot:"d-failed",badge:"b-failed"},
+  cancelled:{label:"Refund cancelled",dot:"d-cancel",badge:"b-cancelled"},
+  success:{label:"Success",dot:"d-success",badge:"b-success"},
+};
+const SEED = [
+  ["YEURB4FS404G","ORD-88421","Rahul Verma","UPI Intent","407813414008",2590,"refunded","3:32 PM","rahul@okhdfc","HDFC Bank","98"],
+  ["ZD8Y3K2F6T","ORD-88420","Ananya Iyer","Credit Card",null,12499,"failed","3:30 PM","ananya.i@example.com","ICICI Bank","99"],
+  ["LJ3M0K9W5X","ORD-88419","Karthik Rao","UPI QR","407813413992",850,"success","3:27 PM","karthik.r@okaxis","Axis Bank","90"],
+  ["QJ7P2T5D8H","ORD-88418","Meera Nair","Net Banking",null,6750,"pending","3:24 PM","meera.n@example.com","State Bank of India","97"],
+  ["QJ7P2T5D8J","ORD-88417","Imran Sheikh","Debit Card","407813413970",1299,"success","3:21 PM","imran.s@example.com","Kotak Bank","91"],
+  ["RT5N8V2C1B","ORD-88416","Sneha Kulkarni","UPI Intent","407813413951",3200,"refinit","3:18 PM","sneha.k@oksbi","SBI","98"],
+  ["WK2P7D4M9S","ORD-88415","Arjun Mehta","Wallet",null,499,"failed","3:15 PM","arjun.m@example.com","Paytm Wallet","96"],
+  ["HB6C3X8Z2Q","ORD-88414","Divya Reddy","Credit Card","407813413902",18750,"success","3:11 PM","divya.r@example.com","HDFC Bank","99"],
+  ["PN4T9G1L7E","ORD-88413","Rohit Gupta","UPI Collect","407813413887",1050,"success","3:08 PM","rohit.g@okicici","ICICI Bank","98"],
+  ["MC8Y2F6R3A","ORD-88412","Pooja Singh","EMI","407813413860",24990,"success","3:05 PM","pooja.s@example.com","Bajaj Finserv","93"],
+];
+const mkTxn = ([irn,order,cust,method,utr,amount,status,time,contact,bank,ph],i)=>({
+  irn,order,cust,method,utr,amount,status,time,contact,bank,
+  phone:`+91 ${ph}•••• •${String(210+i*37).slice(-3)}`, date:"29/10/26",
+  refund: status==="refunded" ? {id:"RFD-20432",state:"processed",at:"4:02 PM",arn:"640128845520"}
+        : status==="refinit" ? {id:"RFD-20432",state:"queued",at:"4:02 PM",deadline:Date.now()+(9*60+40)*1000}
+        : null,
+});
+
+/* ---------- helpers ---------- */
+const isCard = m => /Card/.test(m);
+const fees = (a,r=0.018) => { const f = +(a*r).toFixed(2); const g = +(f*0.18).toFixed(2); return {f,g,net:+(a-f-g).toFixed(2)}; };
+const first = n => n.split(" ")[0];
+const mask = s => s.replace(/(\d{2})\.(\d+)\.(\d+)/,"$1.•••.$3");
+const hhmm = d => d.toLocaleTimeString("en-IN",{hour:"numeric",minute:"2-digit",hour12:true}).toUpperCase().replace(/\s/g," ");
+function fmtLeft(ms){ if(ms<=0) return "0 s"; const s=Math.floor(ms/1000); return `${Math.floor(s/60)} min ${String(s%60).padStart(2,"0")} s`; }
+
+function useNow(on){ const [n,setN]=useState(Date.now()); useEffect(()=>{ if(!on) return; const t=setInterval(()=>setN(Date.now()),1000); return ()=>clearInterval(t)},[on]); return n; }
+/* route lives in state and mirrors to the URL hash when the browser allows it (e.g. not in sandboxed previews) */
+function useRoute(){
+  const [h,setH]=useState(location.hash||"#/");
+  useEffect(()=>{const f=()=>setH(location.hash||"#/"); addEventListener("hashchange",f); return()=>removeEventListener("hashchange",f)},[]);
+  const nav=to=>{ setH(to); try{ location.hash=to; }catch(e){} };
+  return [h,nav];
+}
+
+/* ---------- shell ---------- */
+function Sidebar({active}){
+  const nav=[["home"],["userCircle"],["handshake"],["handcoins","#/","collections"],["arrowUR"],["landmark","#/settlements","settlements"],["shieldAlert"],["userCheck"],["shieldCheck"],["fileChart"],["alert"],["settings"]];
+  return <aside className="side">
+    <div className="logo">P</div>
+    {nav.map(([n,h,k])=><a key={n} href={h||undefined} className={"nav"+(k===active?" on":"")}><Icon n={n} s={18}/></a>)}
+  </aside>;
+}
+function Topbar({title,crumb,sub,cal}){
+  return <header className="top"><h1>{title}{crumb?<span className="crumb">/ {crumb}</span>:<span className={"sub"+(cal?" u":"")}>{sub||"Thursday, Oct 29"}</span>}</h1>
+    <div className="r">{cal&&<button className="iconbtn dotted" aria-label="Date range"><Icon n="cal" s={18}/></button>}<button className="iconbtn" aria-label="Notifications"><Icon n="bell" s={18}/></button><div className="me">{cal?"AD":"RS"}</div></div></header>;
+}
+function Shell({title,crumb,sub,cal,children,active="collections"}){ return <div className="shell"><Sidebar active={active}/><div className="main"><Topbar title={title} crumb={crumb} sub={sub} cal={cal}/>{children}</div></div>; }
+
+/* ---------- list ---------- */
+function StatusDot({s}){ const m=STATUS[s]; return <span><i className={"dot "+m.dot}/>{m.label}</span>; }
+
+/* ---------- shared filter panel ---------- */
+function FilterPanel({opts,fs,setFs,applied,onApply,onReset}){
+  const [sOpen,setSO]=useState(false); const cur=opts.find(o=>o[0]===fs);
+  return <div className="fpanel" onClick={e=>e.stopPropagation()}>
+    <div className="fl"><label>Date</label><div className="fbox"><span>Select date</span><Icon n="cal" s={16}/></div></div>
+    <div className="fl"><label>Time</label><div className="fbox"><span>Select time</span><Icon n="cd" s={16}/></div></div>
+    <div className="fl"><label>Status</label>
+      <button className={"fbox"+(cur?" has":"")} onClick={()=>setSO(!sOpen)}><span>{cur?cur[1]:"Select status"}</span><Icon n="cd" s={16}/></button>
+      {sOpen&&<div className="menu" style={{left:0,right:0,top:62}}>{opts.map(([k,l,d])=><button key={k} onClick={()=>{setFs(k);setSO(false)}}>{d&&<i className={"dot "+d}/>}{l}</button>)}</div>}
+    </div>
+    <div className="ff"><button className={"btn reset"+(fs||applied?" on":"")} onClick={onReset}>Reset</button>
+      <button className="btn apply primary" disabled={!fs} onClick={onApply}>Apply</button></div>
+  </div>;
+}
+
+function List({txns,go,openAction}){
+  const [q,setQ]=useState(""); const [fOpen,setF]=useState(false); const [menu,setMenu]=useState(null);
+  const [fs,setFs]=useState(""); const [applied,setApplied]=useState("");
+  const [sOpen,setSO]=useState(false);
+  const [page,setPage]=useState(2);
+  useEffect(()=>{const c=()=>setMenu(null); addEventListener("click",c); return()=>removeEventListener("click",c)},[]);
+  const rows=txns.filter(t=>(!applied||t.status===applied)&&(!q||[t.irn,t.order,t.cust,t.method,t.utr||""].join(" ").toLowerCase().includes(q.toLowerCase())));
+  return <Shell title="PG Collections" sub="20 Dec - 24 Jan" cal>
+    <div className="bento">
+      <div className="kc big"><div className="kh"><span className="kic"><Icon n="landmark" s={20}/></span><span className="kl">Todays collection</span>
+        <span className="trend"><svg width="15.5" height="9.5" viewBox="0 0 15.5 9.5" fill="none" stroke="#fff" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M.75 8.75 5.75 3.75l3 3 6-6M14.75 5.75v-5h-5"/></svg>12% vs last period</span></div>
+        <div className="kf"><div className="kv">₹9,27,700.48<small>(19,785)</small></div>
+          <svg className="spark" width="220" height="50" viewBox="0 0 225 56" preserveAspectRatio="none" fill="none"><defs><linearGradient id="spg" x1="0" y1="0" x2="0" y2="1"><stop stopColor="#fff" stopOpacity=".32"/><stop offset="1" stopColor="#fff" stopOpacity="0"/></linearGradient></defs>
+            <g opacity=".6"><path d="M1 46C5.7 45 19.7 40.3 29 40 38.3 40 47.7 44 57 44 66.3 42.7 75.7 33.3 85 32 94.3 32 103.7 36 113 36 122.3 34.7 131.7 27.7 141 24 150.3 20.3 159.7 15.3 169 14 178.3 14 188.3 16 197 16 205.7 14.3 217 6 221 4V56H1Z" fill="url(#spg)"/><path d="M1 46C5.7 45 19.7 40.3 29 40 38.3 40 47.7 44 57 44 66.3 42.7 75.7 33.3 85 32 94.3 32 103.7 36 113 36 122.3 34.7 131.7 27.7 141 24 150.3 20.3 159.7 15.3 169 14 178.3 14 188.3 16 197 16 205.7 14.3 217 6 221 4" stroke="#fff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/><circle cx="221" cy="4" r="4" fill="#fff"/></g></svg></div></div>
+      <div className="kc ref"><div className="rl"><div className="kh"><span className="kic p"><Icon n="refresh" s={20}/></span><span className="kl">Refunds</span></div>
+        <div className="kv">₹9,457.48<small>(19,785)</small></div></div>
+        <div className="rsn">
+          <div className="it"><div className="rw"><span><i style={{background:"#533cd2"}}/>Initaited</span><span>₹2,590.00 <em>(001)</em></span></div><div className="trk"><i style={{background:"#533cd2",width:"34%"}}/></div></div>
+          <div className="it"><div className="rw"><span><i style={{background:"#2f7cf6"}}/>Success</span><span>₹2,590.00 <em>(547)</em></span></div><div className="trk"><i style={{background:"#2f7cf6",width:"60%"}}/></div></div>
+        </div></div>
+      <div className="kc row2"><div className="lh"><span className="kic r"><Icon n="circleX" s={20}/></span><div className="tx"><span className="kl">Failed</span><div className="kv">₹9,457.48<small>(19,785)</small></div></div></div>
+        <div className="kside"><span>Last Transaction</span><span>2,084.00</span></div></div>
+      <div className="kc row2"><div className="lh"><span className="donut"><svg width="44" height="44" viewBox="0 0 44 44" fill="none"><circle cx="22" cy="22" r="20.46" stroke="#E6F6ED" strokeWidth="3.08"/><circle cx="22" cy="22" r="20.46" stroke="#12A150" strokeWidth="3.08" strokeLinecap="round" strokeDasharray="119.7 128.55" transform="rotate(-90 22 22)"/><path d="M28.67 17 19.5 26.17 15.33 22" stroke="#0B5D32" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg></span><div className="tx"><span className="kl">Success rate</span><div className="kv">93.1%</div></div></div>
+        <div className="kside ok"><span>Healthy</span><span>Above 90% target</span></div></div>
+    </div>
+    <section className="card">
+      <div className="tools"><h2>All</h2>
+        <div className="r">
+          <label className="search"><Icon n="search" s={16}/><input placeholder="Search" value={q} onChange={e=>setQ(e.target.value)}/></label>
+          <button className={"pill"+(applied?" on":"")} onClick={e=>{e.stopPropagation();setF(!fOpen)}}><Icon n="filter" s={16}/>Filter{applied&&" · 1"}</button>
+          {fOpen&&<FilterPanel opts={Object.entries(STATUS).filter(([k])=>k!=="cancelled").map(([k,m])=>[k,m.label,m.dot])} fs={fs} setFs={setFs} applied={applied}
+            onApply={()=>{setApplied(fs);setF(false)}} onReset={()=>{setFs("");setApplied("");setF(false)}}/>}
+        </div>
+      </div>
+      <table>
+        <thead><tr>{["Date","IRN","Order ID","Customer","Method","UTR","Amount","Status","Action"].map(h=><th key={h}>{h}</th>)}</tr></thead>
+        <tbody>
+          {rows.map(t=><tr className="row" key={t.irn} onClick={()=>go(t.irn)}>
+            <td>{t.date}<span className="t">{t.time}</span></td>
+            <td><a>{t.irn}</a></td><td>{t.order}</td><td>{t.cust}</td><td>{t.method}</td><td>{t.utr||"–"}</td>
+            <td className="amt">{inr(t.amount)}</td><td><StatusDot s={t.status}/></td>
+            <td style={{position:"relative"}} onClick={e=>{e.stopPropagation();setMenu(menu===t.irn?null:t.irn)}}>
+              <Icon n="more" s={18} sw={2.4}/>
+              {menu===t.irn&&<div className="menu" style={{right:12,top:36}} onClick={e=>e.stopPropagation()}>
+                <button onClick={()=>{setMenu(null);openAction("download",t.irn)}}>Download receipt</button>
+                <button disabled={t.status!=="success"} onClick={()=>{setMenu(null);go(t.irn,"refund")}}>Refund Payment</button>
+                <button onClick={()=>{setMenu(null);go(t.irn,"share")}}>Share</button>
+              </div>}
+            </td></tr>)}
+          {!rows.length&&<tr><td colSpan="9"><div className="empty">No payments match your search or filter.</div></td></tr>}
+        </tbody>
+      </table>
+      <div className="pager">
+        <button className="pg wide" onClick={()=>setPage(1)}><Icon n="ccl" s={14}/></button><button className="pg wide" onClick={()=>setPage(Math.max(1,page-1))}><Icon n="cl" s={14}/></button>
+        {[1,2,3,4,5].map(p=><button key={p} className={"pg"+(p===page?" on":"")} onClick={()=>setPage(p)}>{p}</button>)}
+        <button className="pg wide" onClick={()=>setPage(Math.min(5,page+1))}><Icon n="cr" s={14}/></button><button className="pg wide" onClick={()=>setPage(5)}><Icon n="ccr" s={14}/></button>
+      </div>
+    </section>
+  </Shell>;
+}
+
+/* ---------- detail model ---------- */
+function Info({s}){ return <Icon n="info" s={14} c="var(--faint)"/>; }
+function CopyBtn({v,toast}){ return <button className="copy" aria-label="Copy" onClick={()=>{navigator.clipboard&&navigator.clipboard.writeText(v).catch(()=>{});toast("Copied")}}><Icon n="copy" s={14}/></button>; }
+
+function model(t){
+  const card=isCard(t.method); const R=t.refund; const rate=card?0.02:0.018; const pct=(rate*100).toFixed(1)+"%";
+  const {f,g,net}=fees(t.amount,rate);
+  const base={ title:inr(t.amount), irn:t.irn, order:t.order };
+  const email=t.contact.includes("@example")?t.contact:`${first(t.cust).toLowerCase()}@example.com`;
+  const bankRows=[[["Customer",t.cust],["Phone",t.phone]],[["Bank",t.bank],["Method",card?`${t.method} ••4242`:t.method]],[["Email",email]]];
+  const ip = "49.36.•••.21";
+  if(t.status==="failed") return {...base,
+    badge:"failed", meta:`Attempted 29 Oct 2026, ${t.time}`,
+    banner:{kind:"failed",icon:"circleX",title:"Payment failed · Card declined by the issuing bank",text:"Bank code 05 · Do not honour. No money was collected. If the customer was debited, it is reversed automatically in 5–7 working days."},
+    actions:["share-fail","resend"],
+    panel:[["IRN",t.irn,1],["Order ID",t.order],["UTR / RRN","-"],["Transaction Date",`Attempted 29 Oct 2026, ${t.time}`]],
+    inner:[["Device","Chrome · Windows"],["Issuer",card?`${t.bank} · Visa`:t.bank],["Webhook","Delivered · payment.failed"],["Settlement","Not applicable"]],
+    lines:[["Amount attempted",`Order ${t.order} · ${t.method}`,inr(t.amount),"strong"],["Refunds","Not applicable","₹0.00"],["Chargebacks","Not applicable","₹0.00"],["Platform fee","Not charged on failed payments","₹0.00",0,1],["GST on fees","Not charged on failed payments","₹0.00",0,1]],
+    net:{cls:"neutral",title:"Net settlement",sub:"Nothing to settle for this payment",v:"₹0.00"},
+    tl:[["done","Order created",`29 Oct 2026, 3:29 PM · ${t.order}`],["done","Payment attempted",`${t.time} · ${card?"Visa ••4242 · 3-D Secure passed":t.method}`],["fail","Declined by bank",`${t.time} · Code 05 · Do not honour`,"103.21.•••.8"],["idle","Settlement","Not applicable"]],
+    tlBadge:"failed", custRows:bankRows,
+  };
+  if(t.status==="pending") return {...base,
+    badge:"pending", meta:`Initiated 29 Oct 2026, ${t.time}`,
+    banner:{kind:"pending",icon:"info",title:"Waiting for the bank to confirm",text:"Net banking payments can take up to 30 minutes to confirm. We re-check every 5 minutes. Do not ship the order or ask the customer to pay again until this clears."},
+    actions:["share"],
+    panel:[["IRN",t.irn,1],["Order ID",t.order],["UTR / RRN","-"],["Transaction Date",`Initiated 29 Oct 2026, ${t.time}`]],
+    inner:[["Device","Safari · iPhone"],["Webhook","Queued · payment.pending"],["Settlement","After confirmation"]],
+    lines:[["Amount",`Order ${t.order} · ${t.method}`,inr(t.amount),"strong"],["Refunds","Not applicable yet","₹0.00"],["Chargebacks","Not applicable yet","₹0.00"],["Platform fee","Calculated once confirmed","Pending",0,1],["GST on fees","Calculated once confirmed","Pending",0,1]],
+    net:{cls:"amber",title:"Expected settlement",sub:"Settles after the bank confirms",v:inr(t.amount)},
+    tl:[["done","Order created",`29 Oct 2026, 3:23 PM · ${t.order}`],["done","Payment initiated",`${t.time} · ${t.method} · SBI`],["wait","Awaiting bank confirmation","Auto re-check in 3 min · expires 3:54 PM","157.48.•••.60"],["idle","Settlement","Starts after confirmation"]],
+    tlBadge:"pending", custRows:bankRows,
+  };
+  // success / refund initiated / refunded / success with a cancelled refund
+  const cancelled = t.status==="success" && R && R.state==="cancelled";
+  const out={...base, meta:`Paid 29 Oct 2026, ${t.time}`, tlBadge:t.status==="success"?"success":t.status};
+  const tl0=[["done","Order created",`29 Oct 2026, 3:31 PM · ${t.order}`],["done","Payment initiated",card?`3:31 PM · ${t.method.replace(" Card","")==="Credit"?"Visa •••• 4242 · Credit":"Visa •••• 4242 · Debit"}`:"3:31 PM · UPI Intent via GPay"],...(card?[["done","3-D Secure verified","3:32 PM · OTP authenticated by issuer"]]:[]),["done","Payment captured",`${t.time} · Bank confirmed · UTR ${t.utr}`,ip]];
+  const refTl=[["done","Payment captured",`29 Oct 2026, ${t.time} · UTR ${t.utr}`]];
+  if(t.status==="success"){
+    out.badge="success";
+    out.actions=["receipt","share","refund"];
+    out.lines=[["Amount paid",`Order ${t.order} · ${card?"Visa "+t.method.toLowerCase():t.method}`,inr(t.amount),"strong"],["Refunds","No refunds on this payment","₹0.00"],["Chargebacks","No chargebacks raised","₹0.00"],["Platform fee",`${pct} blended MDR on ${inr(t.amount)}`,`- ${inr(f)}`,0,1],["GST on fees","18% of platform fee",`- ${inr(g)}`,0,1]];
+    out.net={cls:"green",title:"Net settlement",sub:"Settles 30 Oct 2026 · STL-20261029-02",v:inr(net)};
+    out.tl=[...tl0,["idle","Settlement","Expected 30 Oct 2026 · STL-20261029-02"]];
+    out.panel=[["IRN",t.irn,1],["Order ID",t.order],["UTR / RRN",t.utr,1],["Transaction Date",`Paid 29 Oct 2026, ${t.time}`]];
+    out.inner=card?[["Card type",`${t.method.replace(" Card","")} · Domestic`],["Auth code","218934"],["Webhook","Delivered · 200 OK"],["Receipt","Sent to customer"]]
+      :[["Device","Android · App"],["Webhook","Delivered · 200 OK"],["Auth code","218934"],["Receipt","Sent to customer"]];
+    out.custRows=card?[[["Customer",t.cust],["Phone",t.phone]],[["Issuer",t.bank],["Method",`Visa ${t.method.toLowerCase()}`]],[["Email",email]]]
+      :[[["Customer",t.cust],["Phone",t.phone]],[["Method",t.method],["Customer UPI ID",t.contact]],[["Email",email]]];
+    if(cancelled){
+      out.custRows=bankRows;
+      out.banner={kind:"success",icon:"circleCheck",title:"Refund cancelled · no money moved",text:`${R.id} was cancelled at ${R.cancelledAt}, before it reached the bank. The payment is back to Success and can be refunded again.`};
+      out.lines[1]=["Refunds",`Refund ${R.id} cancelled`,"₹0.00"];
+      out.tl=[...refTl,["done","Refund initiated",`${R.at} · ${inr(t.amount)} · Instant · by RS`],["done","Refund cancelled",`${R.cancelledAt} · by RS · before bank submission`],["idle","Ready to refund again",`Full ${inr(t.amount)} is refundable`]];
+      out.tlBadge="cancelled";
+      out.refunds=[[R.id,inr(t.amount),`29 Oct 2026, ${R.at}`,t.utr,"Instant · UPI","None","cancel","Cancelled"]];
+    }
+    return out;
+  }
+  // refund in flight or complete
+  const done=t.status==="refunded";
+  out.badge=t.status;
+  out.actions=done?["receipt","share"]:["receipt","share","cancel"];
+  out.custRows=bankRows;
+  out.panel=[["IRN",t.irn,1],["Order ID",t.order],["UTR / RRN",t.utr,1],["Transaction Date",`Paid 29 Oct 2026, ${t.time}`]];
+  out.inner=[["Refund ID",R.id],["Refund ARN",done?R.arn:"Not yet generated"],["Initiated by","RS · Dashboard"],["Webhook",done?"Delivered · refund.processed":"Queued · refund.initiated"]]; out.innerAt=1;
+  out.lines=[["Amount paid",`Order ${t.order} · ${t.method}`,inr(t.amount),"strong"],["Refunds",`1 refund · ${R.id}${done?"":" · Queued"}`,`- ${inr(t.amount)}`],["Chargebacks","No chargebacks raised","₹0.00"],["Platform fee",`${pct} on ${inr(t.amount)} · not returned`,`- ${inr(f)}`,0,1],["GST on fees","18% of platform fee",`- ${inr(g)}`,0,1]];
+  out.net={cls:"red",title:"Fee not returned",sub:"Platform fee + GST · deducted from your next settlement",v:`- ${inr(f+g)}`};
+  out.tl=[...refTl,["done","Refund initiated",`${R.at} · ${inr(t.amount)} · Instant · by RS`],
+    done?["done","Customer credited",`4:04 PM · ARN ${R.arn}`]:["wait","Sending to bank",`Scheduled for 4:12 PM · can be cancelled until then`],
+    done?["idle","Adjusted in settlement",`STL-20261030-01 · - ${inr(f+g)}`]:["idle","Customer credited","After the bank confirms"]];
+  out.refunds=[[R.id,inr(t.amount),`29 Oct 2026, ${R.at}`,t.utr,"Instant · UPI",done?R.arn:"Not yet generated",done?"success":"refunded",done?"Refunded":"Queued"]];
+  out.banner=done
+    ?{kind:"success",icon:"circleCheck",title:`Refund completed · ${inr(t.amount)} credited to the customer`,text:`Refund ${R.id} was credited on 29 Oct 2026, 4:04 PM. This payment is fully refunded and cannot be refunded again.`}
+    :{kind:"info",icon:"info",title:"Refund initiated · you can still cancel it",text:null,live:true};
+  return out;
+}
+
+/* ---------- detail page ---------- */
+function Banner({b,t,now}){
+  const [open,setOpen]=useState(true); useEffect(()=>setOpen(true),[b.title]);
+  if(!open) return null;
+  const text=b.live?`Refund ${t.refund.id} goes to ${t.bank} at 4:12 PM (in ${fmtLeft(t.refund.deadline-now)}). Cancel before then and no money leaves your account.`:b.text;
+  return <div className={"banner ban-"+b.kind}><Icon n={b.icon} s={20}/><div className="tx"><b>{b.title}</b><span>{text}</span></div>
+    <button onClick={()=>setOpen(false)} aria-label="Dismiss"><Icon n="x" s={18}/></button></div>;
+}
+
+function Detail({t,txns,back,dispatch,initial,toast}){
+  const [modal,setModal]=useState(initial||null);
+  const live=t.status==="refinit"; const now=useNow(live);
+  const m=model(t);
+  const closeM=()=>setModal(null);
+  useEffect(()=>{ document.title=`${t.irn} · Transaction detail`; },[t.irn]);
+  const actions={
+    receipt:<button key="r" className="btn" onClick={()=>toast("Receipt downloaded")}><Icon n="download" s={18}/>Download receipt</button>,
+    share:<button key="s" className="btn" onClick={()=>setModal(t.status==="failed"?"shareFail":"share")}><Icon n="share" s={18}/>Share</button>,
+    "share-fail":<button key="sf" className="btn" onClick={()=>setModal("shareFail")}><Icon n="share" s={18}/>Share failure reason</button>,
+    resend:<button key="rs" className="btn primary" onClick={()=>setModal("resend")}><Icon n="send" s={18}/>Resend payment link</button>,
+    refund:<button key="rf" className="btn primary" onClick={()=>setModal("refund")}><Icon n="undo" s={18}/>Refund payment</button>,
+    cancel:<button key="cx" className="btn outline-red" onClick={()=>{ (t.refund.deadline-Date.now()>0)?setModal("cancel"):setModal("late") }}><Icon n="circleX" s={18}/>Cancel refund</button>,
+  };
+  const label=STATUS[m.badge==="success"?"success":m.badge].label;
+  return <Shell title={t.irn} crumb="Collections">
+    <button className="back" onClick={back}><span className="iconbtn"><Icon n="back" s={18}/></span>Back to Collections</button>
+    <section className="head">
+      <div className="hrow">
+        <div>
+          <div className="amt">{m.title}<span className={"badge "+STATUS[m.badge].badge}>{label}</span></div>
+          {!m.panel&&<div className="meta">IRN {t.irn} <CopyBtn v={t.irn} toast={toast}/> <span>·</span> {t.order} <span>·</span> {m.meta}</div>}
+        </div>
+        <div className="acts">{m.actions.map(a=>actions[a])}</div>
+      </div>
+      {m.panel&&<div className="hpanel">{m.panel.map(([k,v,c])=><div key={k}><small>{k}</small><b>{v}{c?<CopyBtn v={v} toast={toast}/>:null}</b></div>)}</div>}
+    </section>
+    {m.banner&&<Banner b={m.banner} t={t} now={now}/>}
+    <div className="cols">
+      <div className="col">
+        <section className="sec"><h3><Icon n="receipt" s={18}/>Payment breakdown</h3>
+          <div className="panel">{m.lines.map(([a,b,v,strong,info],i)=><React.Fragment key={a}><div className="line">
+            <div><b>{a}{info?<Info/>:null}</b><small>{b}</small></div>
+            <span className={"v"+(strong?"":(v==="Pending"?" n":""))+(v==="₹0.00"&&!strong?" n":"")} style={v==="₹0.00"&&m.badge==="failed"?{color:"var(--muted)"}:null}>{v}</span></div>
+            {i===(m.innerAt||0)&&m.inner&&<div className="inner">{m.inner.map(([k,x])=><div key={k}><small>{k}</small><b>{x}</b></div>)}</div>}
+          </React.Fragment>)}</div>
+          <div className={"net "+m.net.cls}><div><b>{m.net.title}</b><small>{m.net.sub}</small></div><span className="v">{m.net.v}</span></div>
+        </section>
+        {m.det&&<section className="sec"><h3><Icon n="file" s={18}/>Transaction details</h3>
+          <div className="grid4">{m.det.map(([k,v,c])=><div key={k}><small>{k}</small><b>{v}{c?<CopyBtn v={v} toast={toast}/>:null}</b></div>)}</div>
+        </section>}
+      </div>
+      <div className="col">
+        <section className="sec"><h3><Icon n="clock" s={18}/>Payment timeline<span className={"badge "+STATUS[m.tlBadge].badge}>{STATUS[m.tlBadge].label}</span></h3>
+          <div className="tl">{m.tl.map(([k,a,b,ip])=><div className={"ti "+k} key={a}>
+            <span className={"bul "+k}>{k==="done"&&<Icon n="check" s={14} sw={2.4}/>}{k==="fail"&&<Icon n="x" s={14} sw={2.4}/>}{k==="wait"&&<Icon n="clock" s={14}/>}</span>
+            <div><b>{a}</b><small>{b}</small>{ip&&<small className="ip">IP {ip}</small>}</div></div>)}</div>
+        </section>
+        <section className="sec"><h3><Icon n="user" s={18}/>Customer &amp; payment</h3>
+          <div className="cust">{m.custRows.map((row,i)=><div className="rw" key={i} style={row.length===1?{gridTemplateColumns:"1fr"}:null}>{row.map(([k,v])=><div key={k}><small>{k}</small><b>{v}</b></div>)}</div>)}
+          </div>
+        </section>
+      </div>
+    </div>
+    {m.refunds&&<section className="sec"><h3><Icon n="undo" s={18}/>Refunds</h3>
+      <table className="rtable"><thead><tr>{["Refund ID","Amount","Initiated",...(t.status==="refunded"?["UTR"]:[]),"Mode","ARN","Status"].map(h=><th key={h}>{h}</th>)}</tr></thead>
+      <tbody>{m.refunds.map(r=><tr key={r[0]}><td>{r[0]}</td><td><b>{r[1]}</b></td><td>{r[2]}</td>{t.status==="refunded"&&<td>{r[3]}</td>}<td>{r[4]}</td><td>{r[5]}</td><td><i className={"dot "+(r[6]==="success"?"d-success":r[6]==="cancel"?"d-cancel":"d-refunded")}/>{r[7]}</td></tr>)}</tbody></table>
+    </section>}
+    {modal==="refund"&&<RefundModal t={t} close={closeM} onDone={(refund)=>{dispatch({type:"refund",irn:t.irn,refund}); setModal({done:refund})}}/>}
+    {modal&&modal.done&&<RefundDone t={t} r={modal.done} close={()=>setModal(null)}/>}
+    {modal==="resend"&&<ResendModal t={t} close={closeM} send={()=>{closeM();toast("Payment link sent to "+first(t.cust))}}/>}
+    {modal==="shareFail"&&<ShareFailModal t={t} close={closeM} send={()=>{closeM();toast("Message sent to "+first(t.cust))}}/>}
+    {modal==="share"&&<ShareReceiptModal t={t} close={closeM} send={()=>{closeM();toast("Receipt sent to "+first(t.cust))}}/>}
+    {modal==="cancel"&&<CancelModal t={t} now={now} close={closeM} onKeep={closeM} onCancel={(reason)=>{dispatch({type:"cancelRefund",irn:t.irn,reason,at:hhmm(new Date())});closeM();toast("Refund cancelled")}} late={()=>setModal("late")}/>}
+    {modal==="late"&&<LateModal t={t} close={()=>{closeM()}} onDone={()=>{dispatch({type:"processed",irn:t.irn});closeM()}} toast={toast}/>}
+  </Shell>;
+}
+
+/* ---------- modals ---------- */
+function Modal({children,close,wide,xl,plain}){
+  useEffect(()=>{const k=e=>e.key==="Escape"&&close(); addEventListener("keydown",k); return()=>removeEventListener("keydown",k)},[close]);
+  return <div className="overlay" onMouseDown={e=>e.target===e.currentTarget&&close()}><div className={"modal"+(wide?" wide":"")+(xl?" xl":"")+(plain?" plain":"")} role="dialog" aria-modal="true">{children}</div></div>;
+}
+const XBtn=({close})=><button className="x" onClick={close} aria-label="Close"><Icon n="x" s={20}/></button>;
+function Chips({items,sel,toggle,multi}){ return <div className="chips">{items.map(i=>{const on=multi?sel.includes(i):sel===i;
+  return <button key={i} className={"chip"+(on?" on":"")} onClick={()=>toggle(i)}>{on&&<Icon n="check" s={14} sw={2.2}/>}{i}</button>})}</div>; }
+function Callout({title,children}){ const [o,setO]=useState(true); if(!o)return null;
+  return <div className="callout"><Icon n="info" s={20}/><div className="tx"><b>{title}</b><span>{children}</span></div><button onClick={()=>setO(false)} aria-label="Dismiss"><Icon n="x" s={16}/></button></div>; }
+function useChannels(){ const [c,setC]=useState(["WhatsApp","SMS"]); return [c,i=>setC(c.includes(i)?c.filter(x=>x!==i):[...c,i])]; }
+
+function RefundModal({t,close,onDone}){
+  const [amt,setAmt]=useState(String(t.amount.toFixed(2))); const [why,setWhy]=useState("Customer request");
+  const n=parseFloat(amt); const bad=!(n>0&&n<=t.amount);
+  const full=n===t.amount;
+  const {f}=fees(t.amount);
+  return <Modal close={close} plain><XBtn close={close}/>
+    <h4>Refund payment</h4><div className="sub"><span>{t.cust}</span><i className="dt"/><span>{t.order}</span><i className="dt"/><span>{inr(t.amount)}</span></div>
+    <span className="lbl">Refund amount <i>*</i></span>
+    <div className="input filled" style={bad?{borderColor:"var(--red)"}:null}><span style={{marginRight:6}}>₹</span><input inputMode="decimal" value={amt} onChange={e=>setAmt(e.target.value.replace(/[^0-9.]/g,""))}/>
+      <button className="tag" onClick={()=>setAmt(t.amount.toFixed(2))}>{full?"Full payment":"Set full"}</button></div>
+    {bad&&<div className="note" style={{color:"var(--red-ink)"}}>Enter an amount up to {inr(t.amount)}.</div>}
+    <span className="lbl">Reason <i>*</i></span>
+    <Chips items={["Customer request","Duplicate payment","Order cancelled","Item unavailable","Other"]} sel={why} toggle={setWhy}/>
+    <div className="sumbox">
+      <div>Refund to<b>{first(t.cust)}’s UPI · {t.contact}</b></div><div>Arrives<b>Instantly (UPI)</b></div>
+      <div>Platform fee<b>Not returned · {inr(f)}</b></div><div>Deducted from<b>Next settlement</b></div></div>
+    <p className="note">You can cancel this refund until the bank starts processing it.</p>
+    <div className="foot end"><button className="btn" onClick={close}>Cancel</button>
+      <button className="btn dark" disabled={bad} onClick={()=>onDone({id:"RFD-20432",state:"queued",at:hhmm(new Date()),deadline:Date.now()+10*60*1000,amount:n})}>Refund {inr(bad?0:n)}</button></div>
+  </Modal>;
+}
+function RefundDone({t,r,close}){
+  return <Modal close={close}><XBtn close={close}/>
+    <div className="center"><div className="hero g"><Icon n="circleCheck" s={28}/></div><h4>Refund initiated</h4>
+      <p className="sub">{inr(r.amount||t.amount)} is on its way to {first(t.cust)}’s account and should arrive instantly. We’ll email the confirmation.</p></div>
+    <div className="sumbox" style={{marginTop:20}}><div>Refund ID<b>{r.id}</b></div><div>Status<b>Processing</b></div></div>
+    <div className="foot"><button className="btn" onClick={close}>Cancel</button><button className="btn dark" onClick={close}>Done</button></div>
+  </Modal>;
+}
+function ResendModal({t,close,send}){
+  const [ch,tg]=useChannels(); const [v,setV]=useState("10 mins");
+  return <Modal close={close}><XBtn close={close}/>
+    <h4>Resend payment link</h4><div className="sub">Create a fresh link for {t.order} · {inr(t.amount)}</div>
+    <span className="lbl">Send to <i>*</i></span><div className="input">{t.phone} · {t.cust}</div>
+    <span className="lbl">Send via <i>*</i></span><Chips multi items={["WhatsApp","SMS","Email"]} sel={ch} toggle={tg}/>
+    <span className="lbl">Link valid for</span>
+    <select className="input" value={v} onChange={e=>setV(e.target.value)}>{["10 mins","1 hour","6 hours","24 hours","7 days"].map(o=><option key={o}>{o}</option>)}</select>
+    <Callout title="This creates a new payment">The failed attempt stays as Failed. If the customer pays through the new link, it appears as a separate transaction.</Callout>
+    <div className="foot end"><button className="btn" onClick={close}>Cancel</button><button className="btn dark" disabled={!ch.length} onClick={send}>Send link</button></div>
+  </Modal>;
+}
+function ShareFailModal({t,close,send}){
+  const [ch,tg]=useChannels();
+  const [msg,setMsg]=useState("");
+  return <Modal close={close}><XBtn close={close}/>
+    <h4>Share failure reason</h4><div className="sub">Explain to the customer why {t.order} · {inr(t.amount)} failed</div>
+    <span className="lbl">Send to <i>*</i></span><div className="input">{t.phone} · {t.cust}</div>
+    <span className="lbl">Send via <i>*</i></span><Chips multi items={["WhatsApp","SMS","Email"]} sel={ch} toggle={tg}/>
+    <span className="lbl">Message preview</span><div className="mbx"><textarea className="msgbox" placeholder="Description" maxLength={50} value={msg} onChange={e=>setMsg(e.target.value)}/><small>{msg.length}/50 characters</small></div>
+    <Callout title="No payment link is included">This message only explains the failure. Use Resend payment link if you want the customer to pay again.</Callout>
+    <div className="foot end"><button className="btn" onClick={close}>Cancel</button><button className="btn dark" disabled={!ch.length||!msg.trim()} onClick={send}>Send message</button></div>
+  </Modal>;
+}
+function ShareReceiptModal({t,close,send}){
+  const [ch,tg]=useChannels();
+  return <Modal close={close}><XBtn close={close}/>
+    <h4>Share receipt</h4><div className="sub">{t.order} · {inr(t.amount)} · Paid 29 Oct 2026, {t.time}</div>
+    <span className="lbl">Send to <i>*</i></span><div className="input">{t.phone} · {t.cust}</div>
+    <span className="lbl">Send via <i>*</i></span><Chips multi items={["WhatsApp","SMS","Email"]} sel={ch} toggle={tg}/>
+    <Callout title="The customer sees only their own details">Fees, settlement and internal IDs are never included in the shared receipt.</Callout>
+    <div className="foot end"><button className="btn" onClick={close}>Cancel</button><button className="btn dark" disabled={!ch.length} onClick={send}>Send receipt</button></div>
+  </Modal>;
+}
+function CancelModal({t,now,close,onKeep,onCancel,late}){
+  const [why,setWhy]=useState("Created by mistake"); const left=t.refund.deadline-now;
+  useEffect(()=>{ if(left<=0) late(); },[left<=0]);
+  const {amount}=t;
+  return <Modal close={close}><XBtn close={close}/>
+    <h4>Cancel this refund?</h4><div className="sub">It has not reached the bank yet</div>
+    <div className="sumbox" style={{marginTop:16}}><div>Refund ID<b>{t.refund.id}</b></div><div>Amount<b>{inr(amount)}</b></div><div>To<b>{t.cust} · {t.contact}</b></div><div>Goes to bank in<b className="red">{fmtLeft(left)}</b></div></div>
+    <span className="lbl">Reason (optional)</span>
+    <Chips items={["Created by mistake","Wrong amount","Customer changed mind","Other"]} sel={why} toggle={i=>setWhy(why===i?"":i)}/>
+    <Callout title="">The payment goes back to Success and {inr(amount)} can be refunded again later. The customer is not notified.</Callout>
+    <div className="foot end"><button className="btn" onClick={onKeep}>Keep refund</button><button className="btn danger" onClick={()=>onCancel(why)}>Cancel refund</button></div>
+  </Modal>;
+}
+function LateModal({t,close,onDone,toast}){
+  return <Modal close={close}><XBtn close={close}/>
+    <div className="center"><div className="hero a"><Icon n="alert" s={28}/></div><h4>Too late to cancel this refund</h4>
+      <p className="sub">{t.refund.id} was sent to {t.bank} at 4:12 PM. Refunds already with the bank cannot be stopped. {first(t.cust)} should see the money within a few minutes.</p></div>
+    <div className="sumbox" style={{marginTop:20}}><div>Refund ID<b>{t.refund.id}</b></div><div>Status<b className="bl">Processing</b></div></div>
+    <div className="foot"><button className="btn" onClick={()=>{toast("Query raised with support")}}>Raise a query</button><button className="btn dark" onClick={onDone}>Got it</button></div>
+  </Modal>;
+}
+
+/* ---------- settlements ---------- */
+const r2=n=>Math.round(n*100)/100;
+const SMETA={
+  scheduled:{label:"Scheduled",dot:"d-refunded",badge:"b-refinit"},
+  processing:{label:"Processing",dot:"d-refinit",badge:"b-refinit"},
+  settled:{label:"Settled",dot:"d-success",badge:"b-success"},
+  hold:{label:"On hold",dot:"d-pending",badge:"b-pending"},
+  failed:{label:"Failed",dot:"d-failed",badge:"b-failed"},
+};
+/* irn, settlement id, date, time, gross, fees+GST, refunds, adjustments, status, payments, refund count, utr */
+const SSEED=[
+  ["PW20250009","STL-20261030-01","30/10/26","12:41 AM",698114,39215.34,2352,0,"scheduled",19785,2,null],
+  ["PW20250008","STL-20261028-01","29/10/26","12:41 AM",863000,18330.12,12450,1769.13,"settled",29379,14,"407813414008"],
+  ["PW20250007","STL-20261026-01","27/10/26","04:20 PM",41200,0,0,0,"hold",1104,0,null],
+  ["PW20250006","STL-20261027-01","28/10/26","12:41 AM",129840,2757.8,0,0,"settled",1104,0,"407813414113"],
+  ["PW20250005","STL-20261029-01","29/10/26","12:41 AM",184230,3913.05,0,0,"scheduled",612,0,null],
+  ["PW20250004","STL-20261025-01","26/10/26","03:12 PM",129840,2757.8,780,0,"failed",2418,2,null],
+  ["PW20250003","STL-20261024-01","25/10/26","04:20 PM",698114,0,0,0,"hold",27902,0,null],
+  ["PW20250002","STL-20261023-01","24/10/26","12:41 AM",847320,17997.08,2352,0,"settled",29379,3,"407813413995"],
+  ["PW20250001","STL-20261022-01","23/10/26","03:12 PM",129840,2757.8,780,0,"failed",2418,2,null],
+  ["PW20250000","STL-20261021-01","22/10/26","12:41 AM",698114,14827.94,0,0,"settled",26115,0,"407813413871"],
+  ["PW20249999","STL-20261028-02","29/10/26","11:05 AM",184230,3913.05,0,0,"processing",612,0,null],
+];
+const mkS=([irn,stl,date,time,gross,fees,refunds,adj,status,payments,rc,utr])=>{
+  const fee=r2(fees/1.18), gst=r2(fees-fee);
+  return {irn,stl,date,time,gross,fees,refunds,adj,status,payments,rc,utr,fee,gst,net:status==="hold"?gross:r2(gross-fees-refunds-adj)};
+};
+const STLS=SSEED.map(mkS);
+const PAYSRC=SEED.map(mkTxn).filter(t=>["success","refunded","refinit"].includes(t.status));
+const BANKS={HDFC:["HDFC Bank","Koramangala, Bengaluru"],ICIC:["ICICI Bank","Indiranagar, Bengaluru"],UTIB:["Axis Bank","MG Road, Bengaluru"],KKBK:["Kotak Mahindra Bank","Whitefield, Bengaluru"],SBIN:["State Bank of India","Jayanagar, Bengaluru"]};
+const ACCT_SEED=[
+  {id:1,bank:"HDFC Bank",name:"Noble Web Studio Pvt Ltd",no:"50100412349489",ifsc:"HDFC0001234",status:"Active",primary:true},
+  {id:2,bank:"ICICI Bank",name:"Noble Web Studio Pvt Ltd",no:"000405123401",ifsc:"ICIC0000004",status:"Rejected"},
+  {id:3,bank:"Axis Bank",name:"Noble Web Studio Pvt Ltd",no:"917020045577",ifsc:"UTIB0000123",status:"Active"},
+  {id:4,bank:"Kotak Mahindra Bank",name:"Noble Web Studio Pvt Ltd",no:"7411893302",ifsc:"KKBK0000761",status:"Inactive"},
+];
+const ASTATUS={Active:"d-success",Rejected:"d-failed",Pending:"d-pending",Inactive:"d-cancel"};
+const short=a=>`${a.bank.split(" ")[0]} ••${a.no.slice(-4)}`;
+const Bk=({s=14})=><span className="bk" style={{width:s,height:s}}><i/></span>;
+
+function Pager(){
+  const [page,setPage]=useState(2);
+  return <div className="pager">
+    <button className="pg wide" onClick={()=>setPage(1)}><Icon n="ccl" s={14}/></button><button className="pg wide" onClick={()=>setPage(Math.max(1,page-1))}><Icon n="cl" s={14}/></button>
+    {[1,2,3,4,5].map(p=><button key={p} className={"pg"+(p===page?" on":"")} onClick={()=>setPage(p)}>{p}</button>)}
+    <button className="pg wide" onClick={()=>setPage(Math.min(5,page+1))}><Icon n="cr" s={14}/></button><button className="pg wide" onClick={()=>setPage(5)}><Icon n="ccr" s={14}/></button>
+  </div>;
+}
+function Tools({title,q,setQ,opts,applied,setApplied}){
+  const [open,setOpen]=useState(false); const [fs,setFs]=useState(applied); const [sOpen,setSO]=useState(false);
+  return <div className="tools"><h2>{title}</h2>
+    <div className="r">
+      <label className="search"><Icon n="search" s={16}/><input placeholder="Search" value={q} onChange={e=>setQ(e.target.value)}/></label>
+      <button className={"pill"+(applied?" on":"")} onClick={e=>{e.stopPropagation();setOpen(!open)}}><Icon n="filter" s={16}/>Filter{applied&&" · 1"}</button>
+      {open&&<FilterPanel opts={Object.entries(opts).map(([k,l])=>[k,l,SMETA[k]&&SMETA[k].dot])} fs={fs} setFs={setFs} applied={applied}
+        onApply={()=>{setApplied(fs);setOpen(false)}} onReset={()=>{setFs("");setApplied("");setOpen(false)}}/>}
+    </div>
+  </div>;
+}
+function Steps({items}){ return <div className="steps">{items.map(([t,s,on])=><div key={t} className={"st"+(on?" on":"")}><i/><b>{t}</b><small>{s}</small></div>)}</div>; }
+
+function StlList({go,nav,ui,completed}){
+  const [q,setQ]=useState(""); const [applied,setApplied]=useState(""); const [menu,setMenu]=useState(null); const [ban,setBan]=useState(true); const [show,setShow]=useState(false);
+  useEffect(()=>{const c=()=>setMenu(null); addEventListener("click",c); return()=>removeEventListener("click",c)},[]);
+  useEffect(()=>{document.title="Settlements · PG Merchant"},[]);
+  const {accounts,primary,toast}=ui; const next=STLS[0];
+  const rows=STLS.filter(s=>(!applied||s.status===applied)&&(!q||[s.irn,s.stl,s.status].join(" ").toLowerCase().includes(q.toLowerCase())));
+  const kp=completed?[["circleCheck","Settled · October","₹55,18,857.11",1],["clock","Upcoming settlement","₹1,24,310.00"],["alert","On hold","₹41,200.00"],["percent","Fees & GST · MTD","₹1,12,408.20"]]
+    :[["circleCheck","Settled · October","₹48,62,310.45",1],["clock","Upcoming settlement",inr(next.net)],["alert","On hold","₹41,200.00"],["percent","Fees & GST · MTD","₹1,12,408.20"]];
+  const copy=v=>{navigator.clipboard&&navigator.clipboard.writeText(v).catch(()=>{});toast("Copied")};
+  const SettleTo=<button className="pill" onClick={()=>ui.open({k:"changeAcct"})}>Settle to <Icon n="landmark" s={14}/><b>{short(primary)}</b></button>;
+  return <Shell title="Settlements" active="settlements">
+    {!completed&&ban&&<div className="banner ban-info"><Icon n="info" s={20}/><div className="tx"><b>Weekend settlement schedule</b><span>Payments captured on Fri 30 Oct will be credited on Mon 2 Nov (next banking day).</span></div>
+      <button onClick={()=>setBan(false)} aria-label="Dismiss"><Icon n="x" s={18}/></button></div>}
+    <div className="kpis">{kp.map(([i,l,v,p])=><div className="kpi" key={l}><div className={"ic"+(p?" p":"")}><Icon n={i} s={22}/></div><div><small>{l}</small><b>{v}</b></div></div>)}</div>
+    {completed&&ban&&<div className="sban"><span className="ic"><Icon n="circleCheck" s={22}/></span>
+      <div className="tx"><b>Settlement completed <span className="badge b-success" style={{background:"#fff",marginLeft:6}}>Credited</span></b>
+        <span className="s"><b style={{color:"var(--ink)",fontWeight:600}}>₹6,56,546.66</b> credited to <Bk/> HDFC ••9489 · 30 Oct, 12:28 PM</span></div>
+      <div className="rt">UTR 407813414008 <button className="copy" aria-label="Copy" onClick={()=>copy("407813414008")}><Icon n="copy" s={13}/></button><br/>
+        <a onClick={()=>go("PW20250008")}>View details <Icon n="cr" s={14}/></a></div>
+      <button onClick={()=>setBan(false)} aria-label="Dismiss"><Icon n="x" s={18}/></button></div>}
+    <div className="sgrid">
+      <section className="nx">
+        <div className="nxh"><span className={"tile"+(completed?" g":"")}><Icon n={completed?"hourglass":"calclock"} s={22}/></span><h3>{completed?"Upcoming settlement":"Next settlement"}</h3>
+          <span className={"badge "+(completed?"b-cancelled":"b-refinit")}>{completed?"Collecting":"Scheduled"}</span>{SettleTo}</div>
+        <div className="lbl">{completed?"Collected so far":"Expected amount"}</div>
+        <div className="big">{completed?"₹1,24,310.00":inr(next.net)}</div>
+        <div className="sm">{completed?"412 payments · payout expected 31 Oct, 12:30 PM":`${next.payments.toLocaleString("en-IN")} payments · credited by 30 Oct, 12:30 PM`}</div>
+        <Steps items={completed?[["Captured","Today, in progress",1],["Counted till","30 Oct, 11:30 PM"],["Sent to bank","31 Oct, ~10 AM"],["Credited","31 Oct"]]
+          :[["Captured","29 Oct",1],["Counted till","29 Oct, 11:30 PM",1],["Sent to bank","30 Oct, ~10 AM"],["Credited","30 Oct"]]}/>
+        <div className="sums">{completed
+          ?<><span>Gross<b>₹1,30,480.00</b></span><span>Fees &amp; GST<b>- ₹5,870.00</b></span><span>Refunds &amp; adj.<b>- ₹300.00</b></span></>
+          :<><span>Gross<b>{inr(next.gross)}</b></span><span>Fees &amp; GST<b>- {inr(next.fees)}</b></span><span>Refunds &amp; adj.<b>- {inr(next.refunds+next.adj)}</b></span></>}</div>
+      </section>
+      <aside className="acard">
+        <div className="ah"><span className="tile"><Icon n="landmark" s={24}/></span><div><small>Settles to</small><b>{primary.bank} <Icon n="star" s={14} c="#f2b01e" f="#f2b01e"/></b></div>
+          <button className="wbtn" onClick={()=>ui.open({k:"manage"})}><Icon n="settings" s={14}/>Manage</button></div>
+        <div className="ab">
+          <div className="ar"><span>Account no.</span><span className="v">{show?primary.no:`•••• •••• ${primary.no.slice(-4)}`}
+            <button className="ib" aria-label={show?"Hide":"Show"} onClick={()=>setShow(!show)}><Icon n={show?"eyeoff":"eye"} s={14}/></button>
+            <button className="ib" aria-label="Copy" onClick={()=>copy(primary.no)}><Icon n="copy" s={14}/></button></span></div>
+          <div className="ar"><span>IFSC</span><span className="v">{primary.ifsc}<button className="ib" aria-label="Copy" onClick={()=>copy(primary.ifsc)}><Icon n="copy" s={14}/></button></span></div>
+          <div className="ar"><span>Payout</span><span className="v">NEFT / IMPS · T+1</span></div>
+        </div>
+        <button className="more" onClick={()=>ui.open({k:"manage"})}><span className="bks"><i/><i/><i/></span>+{accounts.length-1} other accounts<Icon n="cr" s={16}/></button>
+      </aside>
+    </div>
+    <section className="card">
+      <Tools title="All" q={q} setQ={setQ} opts={Object.fromEntries(Object.entries(SMETA).map(([k,m])=>[k,m.label]))} applied={applied} setApplied={setApplied}/>
+      <table>
+        <thead><tr>{["Date","IRN","Payments","Gross amount","Fees & GST","Refunds","Net amount","Status","Action"].map(h=><th key={h}>{h}</th>)}</tr></thead>
+        <tbody>
+          {rows.map(s=><tr className="row" key={s.irn} onClick={()=>go(s.irn)}>
+            <td>{s.date}<span className="t">{s.time}</span></td><td><a>{s.irn}</a></td><td>{s.payments.toLocaleString("en-IN")}</td>
+            <td>{inr(s.gross)}</td><td>{s.fees?`- ${inr(s.fees)}`:"–"}</td><td>{s.refunds+s.adj?`- ${inr(s.refunds+s.adj)}`:"–"}</td>
+            <td className="amt">{inr(s.net)}</td><td><i className={"dot "+SMETA[s.status].dot}/>{SMETA[s.status].label}</td>
+            <td style={{position:"relative"}} onClick={e=>{e.stopPropagation();setMenu(menu===s.irn?null:s.irn)}}>
+              <Icon n="more" s={18} sw={2.4}/>
+              {menu===s.irn&&<div className="menu" style={{right:12,top:36}} onClick={e=>e.stopPropagation()}>
+                <button onClick={()=>{setMenu(null);go(s.irn)}}>View details</button>
+                <button disabled={s.status!=="settled"} onClick={()=>{setMenu(null);toast("Statement downloaded")}}>Download statement</button>
+                <button onClick={()=>{setMenu(null);ui.open({k:"query",s})}}>Raise query</button>
+              </div>}
+            </td></tr>)}
+          {!rows.length&&<tr><td colSpan="9"><div className="empty">No settlements match your search or filter.</div></td></tr>}
+        </tbody>
+      </table>
+      <Pager/>
+    </section>
+  </Shell>;
+}
+
+/* ---------- settlement detail ---------- */
+function sModel(s,primary){
+  const {gross,fee,gst,refunds,adj,net,payments:n,stl,status,rc,utr}=s;
+  const g=`${n.toLocaleString("en-IN")} payments`; const acct=short(primary);
+  const refLine=refunds>0?["Refunds",`${rc} refunds issued`,`- ${inr(refunds)}`]:["Refunds","No refunds in this cycle","₹0.00",{muted:1}];
+  const cb=["Chargebacks & disputes","No debits in this cycle","₹0.00",{muted:1}];
+  const fl=["Platform fee",`1.8% blended MDR on ${inr(gross)}`,`- ${inr(fee)}`];
+  const gl=["GST on fees","18% of platform fee",`- ${inr(gst)}`,{info:1}];
+  const first=["Gross collection",`${g} · UPI, Cards${status==="settled"||status==="failed"?", Net banking":""}`,inr(gross),{strong:1}];
+  const common={status,badge:SMETA[status],tlBadge:["Verified","b-success"]};
+  const TL={
+    settled:[["done","Payments captured",`28 Oct, 12:00 AM – 11:30 PM · ${g}`],["done","Settlement initiated","29 Oct 2026, 10:05 AM"],["done","Sent to HDFC Bank","29 Oct 2026, 11:40 AM · NEFT"],["done","Credited to your account",`29 Oct 2026, 12:30 PM · UTR ${utr}`]],
+    processing:[["done","Payments captured",`28 Oct, 12:00 AM – 11:30 PM · ${g}`],["done","Settlement initiated","29 Oct 2026, 11:05 AM"],["wait","Sent to HDFC Bank","Awaiting bank confirmation"],["idle","Credited to your account","Expected by 29 Oct 2026, 1:30 PM"]],
+    hold:[["done","Payments captured",`25–26 Oct · ${g}`],["done","Settlement initiated","26 Oct 2026, 10:05 AM"],["hold","Placed on hold","27 Oct 2026, 4:20 PM · KYC re-verification"],["idle","Release & credit","Within 24 working hours after documents are approved"]],
+    failed:[["done","Payments captured",`24–25 Oct · ${g}`],["done","Settlement initiated","26 Oct 2026, 10:05 AM"],["fail","Credit failed","26 Oct 2026, 3:12 PM · R03 Account closed"],["idle","Retry & credit","Within 2 working days after you update the account"]],
+    scheduled:[["done","Payments captured",`29 Oct, 12:00 AM – 11:30 PM · ${g}`],["wait","Settlement scheduled","30 Oct 2026, 11:00 AM"],["idle","Sent to HDFC Bank","Starts at 11:00 AM"],["idle","Credited to your account","Expected by 30 Oct 2026, 1:30 PM"]],
+  }[status];
+  const est=(d)=>({cls:"lav",title:<>Estimated credit to <Bk/> {acct}</>,sub:`Expected by ${d}`,v:inr(net)});
+  switch(status){
+    case "settled": return {...common,
+      meta:<>UTR {utr} <span>·</span> {stl} <span>·</span> Credited 29 Oct 2026, 12:30 PM</>, actions:["share","query","statement"],
+      lines:[first,refLine,cb,...(adj>0?[["Adjustments","Prior-cycle correction · ADJ-3381",`- ${inr(adj)}`]]:[]),[fl[0],fl[1],fl[2],{info:1}],gl],
+      net:{cls:"green",title:<>Net settled to <Bk/> {acct}</>,sub:"Credited 29 Oct 2026, 12:30 PM",v:inr(net)}, tl:TL, bar:true};
+    case "processing": return {...common,tlBadge:["Processing","b-refinit"],
+      meta:<>{stl} <span>·</span> UTR available once the bank confirms <span>·</span> Initiated 29 Oct 2026, 11:05 AM</>, actions:["query"],
+      banner:{kind:"info",icon:"info",title:"Transfer in progress",text:"Your bank is processing this payout. Most credits arrive within 2 hours — we will notify you by SMS and email once it is credited."},
+      lines:[first,refLine,cb,[fl[0],fl[1],fl[2]],gl], net:est("29 Oct 2026, 1:30 PM"), tl:TL};
+    case "scheduled": return {...common,tlBadge:["Scheduled","b-refinit"],
+      meta:<>{stl} <span>·</span> UTR generated once the transfer starts <span>·</span> Scheduled for 30 Oct 2026, 11:00 AM</>, actions:[],
+      banner:{kind:"info",icon:"info",title:"Settlement scheduled",text:"This payout starts on 30 Oct 2026 at 11:00 AM and usually reaches your bank within 2 hours. Change your settlement account before then if needed."},
+      lines:[first,refLine,cb,fl,gl], net:est("30 Oct 2026, 1:30 PM"), tl:TL};
+    case "hold": return {...common,tlBadge:["Paused","b-pending"],
+      meta:<>{stl} <span>·</span> {g} <span>·</span> Held since 27 Oct 2026, 4:20 PM</>, actions:["query","upload"],
+      banner:{kind:"pending",icon:"circleAlert",title:"Settlement on hold since 27 Oct",text:`We paused ${inr(gross)} for KYC re-verification: your GST certificate expired on 25 Oct. Funds are safe in escrow and release within 24 working hours of approval.`},
+      lines:[["Gross collection",`${g} · UPI, Cards`,inr(gross),{strong:1}],["Platform fee","Calculated when funds are released","Pending",{muted:1}],["GST on fees","Calculated when funds are released","Pending",{muted:1}]],
+      net:{cls:"lav",title:"Amount on hold",sub:"Fees are deducted on release",v:inr(gross)}, tl:TL, docs:true};
+    case "failed": return {...common,tlBadge:["Failed","b-failed"],acctBadge:["Update needed","b-failed"],
+      meta:<>{stl} <span>·</span> {g} <span>·</span> Failed 26 Oct 2026, 3:12 PM</>, actions:["update","query"],
+      banner:{kind:"failed",icon:"circleX",title:"Bank rejected this credit",text:`Your bank returned the transfer: account closed (code R03). ${inr(net)} is safe with us — update your settlement account and we will retry automatically.`},
+      lines:[first,["Refunds & adjustments","2 refunds · 1 adjustment",`- ${inr(refunds)}`],fl,["GST on fees","18% of platform fee",`- ${inr(gst)}`]],
+      net:{cls:"lav",title:"Net amount awaiting credit",sub:"Safe in escrow · not yet credited",v:inr(net)}, tl:TL, fix:true};
+  }
+}
+function Line({a,b,v,o={}}){
+  return <div className="line"><div><b>{a}{o.info?<Info/>:null}</b><small>{b}</small></div>
+    <span className={"v"+(o.muted?" n faint":"")} style={o.muted&&v==="₹0.00"?{color:"var(--faint)"}:null}>{v}</span></div>;
+}
+
+function StlDetail({s,ui,back,go}){
+  const m=sModel(s,ui.primary); const {toast,primary}=ui;
+  const [reveal,setReveal]=useState(false); const [q,setQ]=useState(""); const [applied,setApplied]=useState("");
+  const [docs,setDocs]=useState({gst:"missing"});
+  useEffect(()=>{document.title=`${s.stl} · Settlement detail`},[s.stl]);
+  const [ban,setBan]=useState(true);
+  const rows=Array.from({length:5},(_,k)=>PAYSRC[(STLS.indexOf(s)+k)%PAYSRC.length]).map(t=>({t,type:t.status==="success"?"Payment":"Refund"}))
+    .filter(r=>(!applied||r.type===applied)&&(!q||[r.t.irn,r.t.order,r.t.method].join(" ").toLowerCase().includes(q.toLowerCase())));
+  const pending=docs.gst==="missing"?1:0;
+  const upload=()=>{ if(docs.gst==="missing"){setDocs({gst:"review"});toast("GST certificate uploaded · in review")} else toast("All documents submitted"); };
+  const A={
+    share:<button key="sh" className="btn" onClick={()=>toast("Settlement link copied")}><Icon n="share" s={18}/>Share</button>,
+    query:<button key="q" className="btn" onClick={()=>ui.open({k:"query",s})}><Icon n="msg" s={18}/>Raise query</button>,
+    statement:<button key="st" className="btn primary" onClick={()=>toast("Statement downloaded")}><Icon n="download" s={18}/>Download statement</button>,
+    upload:<button key="up" className="btn primary" onClick={upload}><Icon n="upload" s={18}/>Upload documents</button>,
+    update:<button key="ub" className="btn" onClick={()=>ui.open({k:"manage"})}><Icon n="landmark" s={18}/>Update bank account</button>,
+  };
+  const pctN=m.bar?s.net/s.gross*100:0, pctF=m.bar?s.fees/s.gross*100:0, pctR=m.bar?Math.max(0,100-r2(pctN*10)/10-r2(pctF*10)/10):0;
+  const f1=n=>(Math.round(n*10)/10).toFixed(1);
+  const docRow=(k,ic,title,sub,right)=><div className="doc" key={k}><span className={"di "+ic}><Icon n="file" s={20}/></span><div className="tx"><b>{title}</b><small>{sub}</small></div>{right}</div>;
+  return <Shell title="Settlement detail" active="settlements"><div className="stl" style={{display:"contents"}}>
+    <button className="back" onClick={back}><span className="iconbtn"><Icon n="back" s={18}/></span>Back to Settlements</button>
+    <section className="head"><div className="hrow"><div>
+      <div className="amt">{inr(s.net)}<span className={"badge "+m.badge.badge}>{m.badge.label}</span></div>
+      <div className="meta">{m.status==="settled"?<>UTR {s.utr} <CopyBtn v={s.utr} toast={toast}/> <span>·</span> {s.stl} <span>·</span> Credited 29 Oct 2026, 12:30 PM</>:m.meta}</div></div>
+      <div className="acts">{m.actions.map(a=>A[a])}</div></div></section>
+    {m.banner&&ban&&<div className={"banner ban-"+m.banner.kind}><Icon n={m.banner.icon} s={20}/><div className="tx"><b>{m.banner.title}</b><span>{m.banner.text}</span></div>
+      <button onClick={()=>setBan(false)} aria-label="Dismiss"><Icon n="x" s={18}/></button></div>}
+    <div className="cols">
+      <div className="col">
+        <section className="sec"><h3><Icon n="receipt" s={18}/>Settlement breakdown</h3>
+          {m.bar&&<><div className="sbar"><i style={{width:pctN+"%",background:"#4b3bd0"}}/><i style={{width:pctF+"%",background:"#8d7ae8"}}/><i style={{width:pctR+"%",background:"#c9c0f3"}}/></div>
+            <div className="slg"><span><i style={{background:"#4b3bd0"}}/>Net settled · {f1(pctN)}%</span><span><i style={{background:"#8d7ae8"}}/>Fees &amp; GST · {f1(pctF)}%</span><span><i style={{background:"#c9c0f3"}}/>Refunds · {f1(pctR)}%</span></div></>}
+          <div className="panel">{m.lines.map(([a,b,v,o])=><Line key={a} a={a} b={b} v={v} o={o}/>)}</div>
+          <div className={"net "+m.net.cls}><div><b>{m.net.title}</b><small>{m.net.sub}</small></div><span className="v">{m.net.v}</span></div>
+        </section>
+        {m.docs&&<section className="sec"><h3><Icon n="file" s={18}/>Documents needed to release funds
+          <span className={"badge "+(pending?"b-pending":"b-success")}>{pending?`${pending} of 3 pending`:"All submitted"}</span><span className="fine">Review takes 24–48 working hours</span></h3>
+          <div className="docs">
+            {docRow("gst",docs.gst==="missing"?"r":"b","GST registration certificate",docs.gst==="missing"?"PDF or JPG · up to 5 MB · expired 25 Oct":"Uploaded just now · being reviewed",
+              docs.gst==="missing"?<><span className="badge b-failed" style={{background:"#fff"}}>Missing</span><button className="btn sm" onClick={upload}>Upload</button></>:<span className="badge b-refunded" style={{background:"#fff"}}>In review</span>)}
+            {docRow("bank","b","Latest bank statement","Uploaded 27 Oct · being reviewed",<span className="badge b-refunded" style={{background:"#fff"}}>In review</span>)}
+            {docRow("auth","g","Authorisation letter","Verified 27 Oct 2026",<span className="badge b-success" style={{background:"#fff"}}>Verified</span>)}
+          </div></section>}
+        {m.fix&&<section className="sec"><h3><Icon n="lifebuoy" s={18}/>How to fix this</h3>
+          <div className="fix">{[["Update your settlement account","Add the current account in Schedule & account. The account holder name must match your registered entity."],["We verify it in minutes","A ₹1 test credit confirms the account. It is refunded automatically."],["We retry the settlement","Funds are credited within 2 working days of verification, with no extra fee."]].map(([t,d],i)=>
+            <div className="s" key={t}><span className="n">{i+1}</span><div><b>{t}</b><small>{d}</small></div></div>)}</div></section>}
+      </div>
+      <div className="col">
+        <section className="sec"><h3><Icon n="clock" s={18}/>Settlement timeline<span className={"badge "+m.tlBadge[1]}>{m.tlBadge[0]}</span></h3>
+          <div className="tl">{m.tl.map(([k,a,b])=><div className={"ti "+k} key={a}>
+            <span className={"bul "+k}>{k==="done"&&<Icon n="check" s={14} sw={2.4}/>}{k==="fail"&&<Icon n="x" s={14} sw={2.4}/>}{k==="wait"&&<Icon n="clock" s={14}/>}{k==="hold"&&<Icon n="pause" s={12} sw={2.4}/>}</span>
+            <div><b>{a}</b><small>{b}</small></div></div>)}</div></section>
+        <section className="sec"><h3><Icon n="landmark" s={18}/>Settlement account<span className={"badge "+(m.acctBadge?m.acctBadge[1]:"b-success")}>{m.acctBadge?m.acctBadge[0]:"Verified"}</span></h3>
+          <div className="cust">
+            <div className="rw"><div><small>Account Number</small><b>{reveal?primary.no:`••••••${primary.no.slice(-4)}`} <button onClick={()=>setReveal(!reveal)} aria-label={reveal?"Hide":"Show"} style={{color:"var(--faint)"}}><Icon n={reveal?"eye":"eyeoff"} s={14}/></button></b></div><div><small>IFSC</small><b>{primary.ifsc}</b></div></div>
+            <div className="rw"><div><small>Bank</small><b><Bk/> {primary.bank.split(" ")[0]} Bank</b></div><div><small>Transfer mode</small><b style={{color:"var(--primary)"}}>NEFT / IMPS</b></div></div>
+            <div className="rw" style={{gridTemplateColumns:"1fr"}}><div><small>Cycle</small><b>T+1 working day</b></div></div>
+          </div></section>
+      </div>
+    </div>
+    <section className="card">
+      <Tools title="Payments in this settlement" q={q} setQ={setQ} opts={{Payment:"Payment",Refund:"Refund"}} applied={applied} setApplied={setApplied}/>
+      <table>
+        <thead><tr>{["Date","IRN","Method","Order ID","Gross","Fees & GST","Net amount","Status"].map(h=><th key={h}>{h}</th>)}</tr></thead>
+        <tbody>
+          {rows.map(({t,type})=>{const {f,g,net}=fees(t.amount,0.018); const rf=type==="Refund"; return <tr className="row" key={t.irn} onClick={()=>go(t.irn)}>
+            <td>{t.date}<span className="t">{t.time}</span></td><td><a>{t.irn}</a></td><td>{t.method}</td><td>{t.order}</td>
+            <td>{rf?`- ${inr(t.amount)}`:inr(t.amount)}</td><td>{rf?"–":`- ${inr(f+g)}`}</td><td className="amt">{rf?`- ${inr(t.amount)}`:inr(net)}</td>
+            <td><i className={"dot "+(rf?"d-pending":"d-success")}/>{type}</td></tr>})}
+          {!rows.length&&<tr><td colSpan="8"><div className="empty">No payments match your search or filter.</div></td></tr>}
+        </tbody>
+      </table>
+      <Pager/>
+    </section></div>
+  </Shell>;
+}
+
+/* ---------- settlement modals ---------- */
+const QTYPES=["Amount mismatch","Delayed settlement","Missing payment","Wrong bank account","Other"];
+function QueryModal({s,close,done}){
+  const [t,setT]=useState(QTYPES[0]); const [d,setD]=useState("");
+  return <Modal close={close}><XBtn close={close}/>
+    <h4>Raise a query</h4><div className="sub">{s.utr?`Settlement UTR ${s.utr}`:`Settlement ${s.stl}`} · {inr(s.net)}</div>
+    <span className="lbl">Issue type</span>
+    <select className="input" value={t} onChange={e=>setT(e.target.value)}>{QTYPES.map(o=><option key={o}>{o}</option>)}</select>
+    <span className="lbl">Describe the issue</span>
+    <div style={{position:"relative"}}><textarea className="msgbox" maxLength={50} placeholder="What looks wrong with this settlement?" value={d} onChange={e=>setD(e.target.value)}/>
+      <span style={{position:"absolute",right:12,bottom:12,fontSize:10,color:"var(--faint)"}}>{d.length}/50 characters</span></div>
+    <div className="foot end"><button className="btn" onClick={close}>Cancel</button><button className="btn dark" disabled={!d.trim()} onClick={()=>done(t)}>Submit query</button></div>
+  </Modal>;
+}
+function ChangeAcctModal({close,yes}){
+  return <Modal close={close}><XBtn close={close}/>
+    <div className="center"><div className="hero a"><Icon n="landmark" s={26}/></div><h4>Change settlement account?</h4>
+      <p className="sub">Payouts pause for up to 24 hours while we verify your new account with a ₹1 test credit. Pending settlements follow once verified.</p></div>
+    <div className="foot"><button className="btn" onClick={close}>No</button><button className="btn danger" onClick={yes}>Yes</button></div>
+  </Modal>;
+}
+function PrimaryModal({cur,next,close,confirm}){
+  return <Modal close={close}><XBtn close={close}/>
+    <div className="center"><div className="hero p"><Icon n="swap" s={26}/></div><h4>Change primary account?</h4>
+      <p className="sub">All future settlements, including scheduled ones, will go to the new primary account. In-flight payouts are unaffected.</p></div>
+    <div className="swap"><div><b>{short(cur)}</b><small>Current primary</small></div><Icon n="swap" s={18}/><div className="n"><b>{short(next)}</b><small>Verified · set as new primary</small></div></div>
+    <div className="foot"><button className="btn" onClick={close}>Cancel</button><button className="btn dark" onClick={confirm}>Confirm</button></div>
+  </Modal>;
+}
+function ManageModal({accounts,setAccounts,close,setPrimary,toast}){
+  const [menu,setMenu]=useState(null); const [adding,setAdding]=useState(false);
+  const [no,setNo]=useState(""); const [cf,setCf]=useState(""); const [ifsc,setIfsc]=useState(""); const [ver,setVer]=useState(false);
+  useEffect(()=>{const c=()=>setMenu(null); addEventListener("click",c); return()=>removeEventListener("click",c)},[]);
+  const ifscOk=/^[A-Z]{4}0[A-Z0-9]{6}$/.test(ifsc); const br=ifscOk?(BANKS[ifsc.slice(0,4)]||["Bank","Branch verified"]):null;
+  const mismatch=cf.length>0&&cf.length>=no.length&&cf!==no;
+  const canVerify=/^\d{9,18}$/.test(no)&&cf===no&&ifscOk;
+  const reset=()=>{setAdding(false);setNo("");setCf("");setIfsc("");setVer(false)};
+  const save=()=>{setAccounts(a=>[...a,{id:Date.now(),bank:br[0],name:"Noble Web Studio Pvt Ltd",no,ifsc,status:"Pending"}]);reset();toast("Account added · verification in progress")};
+  const toggle=a=>{setAccounts(x=>x.map(y=>y.id===a.id?{...y,status:y.status==="Active"?"Inactive":"Active"}:y));toast(a.status==="Active"?"Account deactivated":"Account activated")};
+  return <Modal close={close} xl><XBtn close={close}/>
+    <h4>Settlement accounts</h4><div className="sub">Payouts are credited to your primary account. Only active accounts can be set as primary.</div>
+    <table><thead><tr>{["Bank","Name","Account no.","IFSC","Status","Action"].map(h=><th key={h}>{h}</th>)}</tr></thead>
+      <tbody>{accounts.map(a=><tr key={a.id}>
+        <td>{a.bank}{a.primary&&<span className="ptag">Primary</span>}</td><td>{a.name}</td><td>{a.no}</td><td>{a.ifsc}</td>
+        <td><i className={"dot "+ASTATUS[a.status]}/>{a.status}{a.status==="Rejected"&&<span title="Verification failed · account name mismatch" style={{color:"#c27a00",marginLeft:8,display:"inline-flex",verticalAlign:"-3px"}}><Icon n="circleAlert" s={16}/></span>}</td>
+        <td style={{position:"relative"}}><button aria-label="Actions" onClick={e=>{e.stopPropagation();setMenu(menu===a.id?null:a.id)}}><Icon n="more" s={18} sw={2.4}/></button>
+          {menu===a.id&&<div className="menu" style={{right:12,top:36}} onClick={e=>e.stopPropagation()}>
+            <button disabled={a.status!=="Active"||a.primary} onClick={()=>{setMenu(null);setPrimary(a.id)}}>Set as primary</button>
+            <button disabled={a.primary||!["Active","Inactive"].includes(a.status)} onClick={()=>{setMenu(null);toggle(a)}}>{a.status==="Active"?"Deactivate":"Activate"}</button>
+            <button disabled={a.primary} onClick={()=>{setMenu(null);setAccounts(x=>x.filter(y=>y.id!==a.id));toast("Account removed")}}>Remove</button>
+          </div>}</td></tr>)}</tbody></table>
+    {!adding?<button className="addbtn" onClick={()=>setAdding(true)}><Icon n="plus" s={18}/>Add Account</button>
+    :<div className="addbox"><h5>New Account</h5>
+      <div><label>Account No <em>*</em></label><div className="inp"><input placeholder="Enter account number" inputMode="numeric" value={no} onChange={e=>{setNo(e.target.value.replace(/\D/g,""));setVer(false)}}/></div></div>
+      <div><label>Confirm Account No <em>*</em></label><div className={"inp"+(mismatch?" err":"")}><input placeholder="Enter account number" inputMode="numeric" value={cf} onChange={e=>{setCf(e.target.value.replace(/\D/g,""));setVer(false)}}/></div>
+        {mismatch&&<div className="em"><Icon n="circleAlert" s={12}/>Account numbers do not match</div>}</div>
+      <div><label>IFSC Code <em>*</em></label><div className="inp"><input placeholder="Enter IFSC code" maxLength={11} value={ifsc} onChange={e=>{setIfsc(e.target.value.toUpperCase().replace(/[^A-Z0-9]/g,""));setVer(false)}}/></div>
+        {br&&<div className="ok"><Icon n="circleCheck" s={16}/>{br[0]} · {br[1]}</div>}</div>
+      {ver&&<div><label>Holder Name</label><div className="inp"><input readOnly value="Noble Web Studio Pvt Ltd"/><span style={{color:"#12a150"}}><Icon n="circleCheck" s={18}/></span></div></div>}
+      <div className="acts"><button className="btn" onClick={reset}>Cancel</button>
+        {ver?<button className="btn dark" onClick={save}>Save</button>:<button className="btn dark" disabled={!canVerify} onClick={()=>setVer(true)}>Verify</button>}</div>
+    </div>}
+  </Modal>;
+}
+function StlModals({ui,close}){
+  const m=ui.modal; if(!m) return null; const {accounts,setAccounts,primary,toast}=ui;
+  if(m.k==="query") return <QueryModal s={m.s} close={close} done={t=>{close();toast("Query raised · we will reply within 1 working day")}}/>;
+  if(m.k==="changeAcct") return <ChangeAcctModal close={close} yes={()=>ui.open({k:"manage"})}/>;
+  if(m.k==="manage") return <ManageModal accounts={accounts} setAccounts={setAccounts} close={close} toast={toast} setPrimary={id=>ui.open({k:"primary",id})}/>;
+  if(m.k==="primary"){ const next=accounts.find(a=>a.id===m.id);
+    return <PrimaryModal cur={primary} next={next} close={()=>ui.open({k:"manage"})} confirm={()=>{setAccounts(a=>a.map(x=>({...x,primary:x.id===m.id})));close();toast(`Primary account changed to ${short(next)}`)}}/>; }
+  return null;
+}
+
+/* ---------- app ---------- */
+function reducer(s,a){
+  const upd=(irn,fn)=>s.map(t=>t.irn===irn?fn(t):t);
+  if(a.type==="refund") return upd(a.irn,t=>({...t,status:"refinit",refund:a.refund}));
+  if(a.type==="cancelRefund") return upd(a.irn,t=>({...t,status:"success",refund:{...t.refund,state:"cancelled",reason:a.reason,cancelledAt:a.at}}));
+  if(a.type==="processed") return upd(a.irn,t=>({...t,status:"refunded",refund:{...t.refund,state:"processed",arn:"640128845520"}}));
+  return s;
+}
+function App(){
+  const [txns,dispatch]=React.useReducer(reducer,SEED.map(mkTxn));
+  const [hash,nav]=useRoute(); const [msg,setMsg]=useState(null);
+  const toast=m=>{setMsg(m); clearTimeout(toast.t); toast.t=setTimeout(()=>setMsg(null),2200)};
+  const mt=hash.match(/^#\/txn\/([^/?]+)(?:\?m=(\w+))?/);
+  const go=(irn,m)=>nav("#/txn/"+irn+(m?"?m="+m:""));
+  const t=mt&&txns.find(x=>x.irn===mt[1]);
+  const ms=hash.match(/^#\/settlements(?:\/([^/?]+))?(?:\?(.*))?/);
+  const st=ms&&ms[1]&&STLS.find(x=>x.irn===ms[1]);
+  const [accounts,setAccounts]=useState(ACCT_SEED); const [modal,setModal]=useState(null);
+  const ui={accounts,setAccounts,primary:accounts.find(a=>a.primary)||accounts[0],modal,open:setModal,toast};
+  useEffect(()=>{window.scrollTo(0,0)},[mt&&mt[1],ms&&ms[1]]);
+  if(ms) return <>
+    {st?<StlDetail key={st.irn} s={st} ui={ui} back={()=>nav("#/settlements")} go={go}/>
+      :<StlList go={irn=>nav("#/settlements/"+irn)} nav={nav} ui={ui} completed={/state=completed/.test(ms[2]||"")}/>}
+    <StlModals ui={ui} close={()=>setModal(null)}/>
+    {msg&&<div className="toast" role="status">{msg}</div>}
+  </>;
+  return <>
+    {t?<Detail key={t.irn+(mt[2]||"")} t={t} txns={txns} dispatch={dispatch} toast={toast} initial={mt[2]} back={()=>nav("#/")}/>
+      :<List txns={txns} go={go} openAction={(k,n)=>toast(k==="export"?`Exported ${n} transaction${n>1?"s":""}`:"Receipt downloaded")}/>}
+    {msg&&<div className="toast" role="status">{msg}</div>}
+  </>;
+}
+ReactDOM.createRoot(document.getElementById("root")).render(<App/>);
+</script>
+</body>
+</html>

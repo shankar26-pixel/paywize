@@ -500,6 +500,10 @@ export const SCREENS: { stage: string; items: [string, string][] }[] = [
     ],
   },
   {
+    stage: "After onboarding · Payment Gateway",
+    items: [["9.0", "Payment Gateway"]],
+  },
+  {
     stage: "Stage 8 · Sandbox and probation",
     items: [
       ["8.0", "Sandbox mode active"],
